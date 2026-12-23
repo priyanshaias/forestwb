@@ -3,74 +3,118 @@
 <title>Vacancy roster tool</title>
 <meta name="claude:search" content="Interactive calculator for the West Bengal Model 100-Point Roster of 25.05.2026. Enter the post group, last roster point used and number of vacancies to get the category-wise break-up, a coloured 100-point map, automatic checks, fallback steps when no candidate is found, clickable quotations of each rule with a link to its source, and a prefilled appointment register to download as PDF or Word. Also a reservation roster or vacancy break-up calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="icon" href="../assets/emblem.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ee);--mut:light-dark(#55554f,#b5b5ac);--slab:light-dark(#e6e6e2,#2a2a28);--field:light-dark(#fff,#111110);--line:light-dark(#8b8b84,#6d6d66);--yel:#ffe600;--UR:#4a4a46;--SC:#0b57d0;--ST:#0b7a4b;--OBC:#b3400a;--EWS:#8a2ba8;--warn:light-dark(#a11212,#ff9d94)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f4,#171716);--field:light-dark(#fff,#222221);--slab:light-dark(#f1f0ee,#2c2c2a);--ink:light-dark(#191918,#f3f2ee);--mut:light-dark(#5f5d58,#b8b6ae);--line:light-dark(#e0dedb,#3d3d3a);--edge:light-dark(#96938d,#76746d);--link:light-dark(#0b5cad,#9cc6ff);--warn:light-dark(#9b1c14,#ffa79f);--warnbg:light-dark(#fcebe9,#3b1d1a);--UR:#5b5852;--SC:#0b57d0;--ST:#0b7a4b;--OBC:#b3400a;--EWS:#8a2ba8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.band>.lead{max-width:1240px;padding-right:max(0px,calc(100% - 68ch))}.slab{background:var(--slab)}
-h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:600;margin-block:0 8px}h2{font-size:26px;line-height:1.15;font-weight:600;margin-block:0 6px}h3{font-size:18px;margin:0 0 6px;font-weight:600}
-p{margin-block:0 12px}.mut{color:var(--mut);font-size:15px}.lead{max-width:68ch}
-button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--field);border-radius:4px;padding:8px 12px;width:100%}
-button{cursor:pointer;width:auto;font-weight:600}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],button[aria-selected=true],.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
-label{display:block;font-weight:600;font-size:15px}label small{display:block;font-weight:400;color:var(--mut);font-size:14px}label>input,label>select,label>textarea{margin-top:4px;font-weight:400;font-size:16px}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk","Helvetica Neue",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1200px;margin-inline:auto;padding-inline:20px}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0}
+h2{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}p:empty{display:none}.mut{color:var(--mut);font-size:15px}.lead{max-width:70ch}
+.panel{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:22px}
+main>section{margin-top:44px}
+
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid var(--edge);background:var(--field);border-radius:10px;padding:8px 12px;width:100%}
+button{cursor:pointer;width:auto;font-weight:600}button:hover:not(:disabled){border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #2f7df0;outline-offset:2px}
+label{display:block;font-weight:600;font-size:14.5px}label small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}label>input,label>select,label>textarea{margin-top:5px;font-weight:400;font-size:16px}
 .ck{display:flex;gap:10px;align-items:flex-start;padding-block:8px}.ck input{width:22px;height:22px;min-height:22px;flex:none;margin:1px 0 0;accent-color:var(--SC)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:end}
-details{border-top:1px solid var(--line);padding-block:4px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:22px;font-size:20px}details[open]>summary::before{content:"\2212"}
-table{border-collapse:collapse;width:100%}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:14px;align-items:end}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:15px;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}details[open]{padding-bottom:16px}
+.err{color:var(--warn);font-weight:600;margin:0}
 .scroll{overflow-x:auto}
-@media(max-width:600px){table{font-size:13px}th,td{padding:7px 3px}th{white-space:normal}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<header class="band" style="padding-bottom:18px"><h1>Vacancy roster tool</h1></header>
+table{border-collapse:collapse;width:100%}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}#matrix td{font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:600;color:var(--mut)}th:first-child,td:first-child{text-align:left}
+.UR{background-color:var(--UR)!important}.SC{background-color:var(--SC)!important}.ST{background-color:var(--ST)!important}.OBC{background-color:var(--OBC)!important}.EWS{background-color:var(--EWS)!important}
+.cat{display:inline-block;color:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:14px}
+.rl{min-height:32px;padding:2px 0;margin-right:12px;border:0;border-radius:4px;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-size:14.5px;font-weight:500;text-align:left}
 
-<style>
-#work{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){#work{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
-#ctl{display:grid;gap:14px;align-content:start}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#sum{font-size:clamp(20px,3vw,26px);line-height:1.25;font-weight:600;margin-bottom:12px}
-#bar{display:flex;gap:2px;margin-bottom:14px}#bar div{color:#fff;padding:8px 4px;text-align:center;font-weight:700;font-size:14px;line-height:1.2}#bar b{display:block;font-size:22px}
-#map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
-#map button{min-height:0;height:clamp(32px,4.2vw,44px);padding:0;border:0;border-radius:2px;font-size:13px;font-weight:600;background:light-dark(#fff,#3a3a37);color:var(--mut);position:relative}
-#map .on{color:#fff}#map .tag::after{content:"";position:absolute;right:0;top:0;border:5px solid;border-color:currentColor currentColor transparent transparent}
-#map .first{box-shadow:0 0 0 3px var(--yel),0 0 0 4px #111;z-index:1}
-#info{min-height:78px;padding-top:12px}
-.UR{background:var(--UR)!important}.SC{background:var(--SC)!important}.ST{background:var(--ST)!important}.OBC{background:var(--OBC)!important}.EWS{background:var(--EWS)!important}
-.err{color:var(--warn);font-weight:600}
-.br{display:grid;grid-template-columns:1fr 1fr 70px 44px;gap:6px;margin-bottom:6px}.br button{padding:0}
-</style>
-<main>
-<section class="band slab"><div class="row" id="tabs" role="tablist" aria-label="Posts" style="margin-bottom:18px"></div>
-<div id="work"><div id="ctl"></div>
-<div><p id="sum" aria-live="polite" style="margin-bottom:2px"></p><p id="srule"></p><div id="bar"></div><div id="map" aria-label="Roster map, points 1 to 100"></div><div id="info" class="mut"></div></div></div></section>
+.top{background:var(--field);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;min-height:64px}
+.top a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-weight:800;line-height:1.2}
+.top small{display:block;font-weight:500;font-size:12.5px;color:var(--mut)}
+.top img{width:38px;height:38px;background:#fff;border-radius:6px}
+.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:20px}
+.jump .in{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.jump a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:13px 0}.jump a:hover{color:var(--ink)}
+.jump .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--warn);color:var(--field);font-size:12.5px;text-align:center}.jump .n:empty{display:none}
 
-<section class="band" id="s-break"><h2>Category-wise break-up</h2><p class="mut" id="bnote"></p><div class="scroll" id="matrix"></div></section>
+#tabs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:24px 0 12px}
+#tabs>div{display:flex;flex-wrap:wrap;gap:6px}
+#tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tabs .acts button{border-color:transparent;background:none;color:var(--mut);padding-inline:10px;font-size:14.5px}#tabs .acts button:hover:not(:disabled){color:var(--ink);background:var(--slab)}
+#work{display:grid;gap:16px;align-items:start}@media(min-width:960px){#work{grid-template-columns:372px minmax(0,1fr)}}
+#ctl{display:grid;gap:18px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--slab);border-radius:12px;padding:4px;gap:4px;margin-top:5px}
+.seg button{border:0;background:none;min-height:40px;font-weight:700;border-radius:9px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#f-n,#f-last{font-size:24px;font-weight:800;height:56px}
+.br{display:grid;grid-template-columns:1fr 1.2fr 64px 40px;gap:6px;margin-bottom:6px}.br button{padding:0}.br select,.br input{padding-inline:6px}
+#sum{font-size:clamp(21px,2.6vw,27px);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+#bar{display:flex;gap:3px;margin-bottom:18px}#bar div{color:#fff;padding:9px 4px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.15;border-radius:8px}#bar b{display:block;font-size:25px;font-weight:800}
+#map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#map button{min-height:0;height:52px;padding:0;border:0;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.12;color:var(--ink);background:color-mix(in srgb,var(--k) 13%,var(--field))}
+#map b{font-size:16px;font-weight:800}#map i{font-style:normal;font-size:11px;font-weight:600}#map u{text-decoration:none;opacity:.85}
+#map .on{color:#fff}#map button:hover{filter:brightness(.93)}
+#map .first{box-shadow:0 0 0 2px var(--field),0 0 0 4px var(--ink);z-index:1}#map .pick{outline:3px solid #2f7df0;outline-offset:1px;z-index:2}
+#info{margin-top:14px;min-height:52px}#srule{margin:4px 0 0}
+#bnote{margin-top:-8px}
+#matrix{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:6px 10px}#matrix h3{padding:0 12px}#matrix td:last-child,#matrix th:last-child{background:var(--slab)}#matrix tr:last-child td{border-bottom:0}#matrix .z{color:var(--edge)}
 
-<style>#checks{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));padding:0;list-style:none;margin-block:12px 0}#checks li{padding:12px 0;border-top:1px solid var(--line)}#checks b{display:block}#checks .must b::before{content:"Must resolve: ";color:var(--warn)}</style>
-<section class="band slab"><h2>Check before you go ahead</h2><ul id="checks"></ul></section>
+.nf{display:grid;gap:16px;align-items:start}@media(min-width:960px){.nf{grid-template-columns:minmax(0,1fr) 400px}}
+#tiles{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+#tiles button{color:#fff;border:0;text-align:left;padding:8px 11px;line-height:1.25;min-height:62px;font-size:13.5px;font-weight:500}#tiles b{display:block;font-size:19px;font-weight:800}
+#tiles .sel{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}#tiles .m1,#tiles .m2{background-image:repeating-linear-gradient(135deg,transparent 0 7px,#0005 7px 14px)}
+#act [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#log td{text-align:left;vertical-align:top}#log{margin-top:18px}
 
-<style>#tiles{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin-block:14px}#tiles button{color:#fff;border:0;text-align:left;padding:8px 10px;line-height:1.25;min-height:74px;font-size:14px;font-weight:500}#tiles b{display:block;font-size:18px}#tiles .sel{box-shadow:0 0 0 3px var(--yel),0 0 0 5px #111}#tiles .m1,#tiles .m2{background-image:repeating-linear-gradient(135deg,transparent 0 7px,#0005 7px 14px)}
-#out{display:grid;gap:14px}#act{background:var(--slab);padding:18px}#log td{text-align:left;vertical-align:top}</style>
-<section class="band"><h2>If a suitable candidate is not found</h2><div id="tiles"></div><div id="out"><div id="act"></div><div id="log" class="scroll"></div></div></section>
-
-<style>.rl{min-height:32px;padding:2px 4px;border:0;background:none;color:light-dark(#0b57d0,#9cc0ff);text-decoration:underline;text-underline-offset:3px;font-size:15px;text-align:left}
-#rules{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
-dialog{border:0;padding:0;max-width:min(620px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 20px 60px #0008}dialog::backdrop{background:#0009}#box{padding:22px}#box blockquote{margin:12px 0;padding:14px 16px;background:var(--slab);font-size:17px;white-space:pre-line}#box a{color:light-dark(#0b57d0,#9cc0ff);font-weight:600;overflow-wrap:anywhere}</style>
-<section class="band slab"><h2>Rules used</h2><div id="rules"></div>
-<h3 style="margin-top:22px">What no rule here settles</h3><p class="lead">Fallback for ex-serviceman points outside EWS and for sportsperson points; carry forward of OBC and EWS vacancies; what follows when no unreserved candidate is found. The tool says “No rule found” for these and names the department to ask. A <a href="https://wbiwd.gov.in/uploads/circular/circ_1773037973.pdf">State guideline on PwBD points</a> exists but could not be opened when this tool was made on 23.12.2026: read it before filling a PwBD point.</p></section>
-
-<style>#rh{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-block:14px}#rauto{margin-block:0 14px}
-#reg{border:1px solid var(--line)}#reg th{vertical-align:bottom;font-size:14px;text-align:left;white-space:normal;background:var(--slab)}#reg td{text-align:left;vertical-align:top;padding:6px}#reg .no{font-weight:400;color:var(--mut)}#reg .nw{background:light-dark(#fff7b0,#4a4400);color:var(--ink)}#reg input,#reg select,#reg textarea{padding:6px 8px;font-size:16px;margin:0}#reg textarea{min-height:92px;resize:vertical;line-height:1.35}#reg td>*+*{margin-top:6px}#reg .cat{display:inline-block;color:#fff;padding:3px 8px;font-weight:600}
+#rh{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-block:0 16px}
+#regbox{background:var(--field);border:1px solid var(--line);border-radius:16px}
+#reg th{vertical-align:bottom;font-size:13.5px;line-height:1.3;text-align:left;background:var(--slab)}#reg td{text-align:left;vertical-align:top;padding:10px 8px}#reg .no{font-weight:400}#reg tr:last-child td{border-bottom:0}
+#reg input,#reg select,#reg textarea{padding:7px 9px;margin:0;border-color:var(--line);border-radius:8px}#reg textarea{min-height:92px;resize:vertical;line-height:1.35}#reg td>*+*{margin-top:6px}
 @media(min-width:760px){#reg{width:1500px;table-layout:fixed}#reg th:nth-child(1),#reg th:nth-child(6){width:165px}#reg th:nth-child(2){width:80px}#reg th:nth-child(3){width:150px}#reg th:nth-child(4){width:150px}#reg th:nth-child(5){width:210px}#reg th:nth-child(7){width:220px}#reg th:nth-child(8){width:250px}}
-@media(max-width:759px){#reg,#reg tbody,#reg tr,#reg td{display:block}#reg thead{display:none}#reg tr{border-bottom:6px solid var(--slab);padding:10px 8px}#reg td{border:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;padding:5px 0;align-items:start;font-size:16px}#reg td::before{content:attr(data-l);font-size:14px;color:var(--mut)}#reg td>*{grid-column:2;justify-self:start}}</style>
-<section class="band" id="s-reg"><h2>Register of appointment</h2><p class="mut lead" id="rnote"></p><p id="rrules"></p>
+@media(max-width:759px){#reg,#reg tbody,#reg tr,#reg td{display:block}#reg thead{display:none}#reg tr{border-bottom:8px solid var(--bg);padding:12px 14px}#reg td{border:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;padding:5px 0;align-items:start}#reg td::before{content:attr(data-l);font-size:13.5px;line-height:1.35;color:var(--mut)}#reg td>*{grid-column:2;justify-self:start}}
+
+#checks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));padding:0;list-style:none;margin:0}
+#checks li{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:15px 18px;color:var(--mut);font-size:15px}#checks b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+#checks .must{background:var(--warnbg);border-color:transparent;color:var(--ink)}#checks .must b{color:var(--warn)}#checks .must b::before{content:"Must resolve: "}
+#rules{display:grid;gap:24px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#s-rules .open{margin:24px 0 0;border-top:1px solid var(--line);padding-top:18px}#s-rules a{color:var(--link)}
+footer{height:56px}
+dialog{border:0;padding:0;border-radius:18px;max-width:min(620px,calc(100vw - 24px));width:100%;background:var(--field);color:var(--ink);box-shadow:0 20px 60px #0007}dialog::backdrop{background:#0009}#box{padding:24px}#box blockquote{margin:12px 0;padding:14px 16px;background:var(--slab);border-radius:10px;font-size:16.5px;white-space:pre-line}#box a{color:var(--link);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:600px){.in{padding-inline:14px}.panel{padding:16px}main>section{margin-top:36px}th,td{padding:9px 5px}#matrix{padding:4px 6px}#matrix table{font-size:14px}#matrix th{font-size:12.5px}
+#map{gap:3px}#map button{height:44px;border-radius:5px}#map b{font-size:13.5px}#map i{font-size:9px;line-height:1.1}#map u{display:block}#tabs .acts button{padding-inline:6px;font-size:14px}#tabs .acts{gap:0}#rh{grid-template-columns:1fr 1fr;align-items:end}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.top,.jump,#tabs .acts,#rbtn{display:none}}
+</style></head><body>
+<header class="top"><div class="in"><a href="https://forestwb.in/"><img src="../assets/emblem.svg" alt=""><span>Directorate of Forests<small>Government of West Bengal</small></span></a></div></header>
+<div class="in" style="padding-top:28px"><h1>Vacancy roster tool</h1></div>
+<nav class="jump" aria-label="Sections"><div class="in"><a href="#s-post">Post</a><a href="#s-break">Break-up</a><a href="#s-nf">Candidate not found</a><a href="#s-reg">Register</a><a href="#s-check">Please check<span class="n" id="mustn"></span></a><a href="#s-rules">Rules</a></div></nav>
+<main class="in">
+<section id="s-post" style="margin-top:0"><div id="tabs"></div>
+<div id="work"><div id="ctl" class="panel"></div>
+<div class="panel"><p id="sum" aria-live="polite"></p><div id="bar"></div><div id="map" role="group" aria-label="Roster map, points 1 to 100"></div><div id="info" class="mut"></div><p id="srule"></p></div></div></section>
+
+<section id="s-break"><h2>Category-wise break-up</h2><p class="mut" id="bnote"></p><div class="scroll" id="matrix"></div></section>
+
+<section id="s-nf"><h2>If a suitable candidate is not found</h2><div class="nf"><div id="tiles"></div><div id="act" class="panel"></div></div><div id="log" class="scroll"></div></section>
+
+<section id="s-reg"><h2>Register of appointment</h2><p class="mut lead" id="rnote"></p>
 <div id="rh"></div><p id="rauto"></p><div class="row" id="rbtn" style="margin-bottom:10px"></div><p id="msg" class="mut" role="status"></p>
-<div class="scroll"><table id="reg"></table></div><div class="row" id="rpage" style="margin-top:12px"></div>
-<p class="mut lead" style="margin-top:14px">What you type is kept only in this browser. Save a file to keep a record; the signed register remains the official one.</p></section>
+<div class="scroll" id="regbox"><table id="reg"></table></div><div class="row" id="rpage" style="margin-top:12px"></div>
+<p class="mut" style="margin-top:12px">What you type is kept only in this browser. Save a file to keep a record; the signed register remains the official one.</p><p id="rrules"></p></section>
+
+<section id="s-check"><h2>Please check</h2><ul id="checks"></ul></section>
+
+<section id="s-rules"><h2>Rules used</h2><div class="panel"><div id="rules"></div>
+<div class="open"><h3>What no rule here settles</h3><p class="mut lead" style="margin:0">Fallback for ex-serviceman points outside EWS and for sportsperson points; carry forward of OBC and EWS vacancies; what follows when no unreserved candidate is found. The tool says “No rule found” for these and names the department to ask. A <a href="https://wbiwd.gov.in/uploads/circular/circ_1773037973.pdf">State guideline on PwBD points</a> exists but could not be opened when this tool was made on 23.12.2026: read it before filling a PwBD point.</p></div></div></section>
 <dialog id="dlg" aria-labelledby="bt"><div id="box"></div></dialog>
-</main>
+</main><footer></footer>
 <script>
 /*ENGINE*/
 // Category and tag of each point, copied from the gazette in order.
@@ -371,6 +415,7 @@ const RULES={
 "Summary, not a quotation: a cadre with only one post cannot be reserved, directly or by rotation of the roster. Read the judgment at the source."
 ]
 };
+const TM={E:'EC',X:'ExS',P:'PwBD',S:'Sport'};
 const RG=[['Order of points',['n1','s4','s8','s7','n10']],['Main (vertical) categories',['a4','n5','a42','pgi']],['Horizontal reservation',['n6','n3','ex4','n4','n2a','pw1','n7']],['No suitable candidate',['n8a','n8b','n9','a61','a62','a62p','pw2']],['Register and reports',['r3','ap1','s3','a12','r4','a7']],['Promotion',['s2i']]];
 const rl=ids=>(ids||[]).map(k=>{const n=RULES[k];return`<button class="rl" data-r="${k}">${esc(n[0])}${n[1][0]==='W'||n[1][0]==='R'?', '+(n[1][0]==='W'?'1976 Act':'RPwD Act'):n[1][0]==='N'?', Notification':n[1][0]==='E'?', Ex-Servicemen Rules':n[1][0]==='1'?', 1976 Rules':''}</button>`}).join(' ');
 function showRule(k){const n=RULES[k];$('box').innerHTML=`<h3 id="bt">${esc(n[0])}</h3><p class="mut">${esc(n[1])}</p>${n[4]?`<blockquote>${esc(n[4])}</blockquote>`:''}<p><b>${n[4]?'In simple words: ':''}</b>${esc(n[5])}</p><p><a href="${n[2]}${n[3]?'#page='+n[3]:''}" target="_blank" rel="noopener">Open the source${n[3]?', PDF page '+n[3]:''}</a></p><button data-close="1" class="pri">Close</button>`;$('dlg').showModal()}
@@ -386,16 +431,16 @@ const push=f=>{if(f||Date.now()-lastPush>900){hist.push(clone(S));if(hist.length
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}self.claude?.hot?.snapshot?.(()=>S)};
 
 function tabs(){
-  $('tabs').innerHTML=S.posts.map((p,i)=>`<button role="tab" aria-selected="${i===S.cur}" data-tab="${i}">${esc(pname(p,i))}</button>`).join('')+`<button data-do="add">Add post</button><button data-do="dup">Duplicate</button><button data-do="del" ${S.posts.length<2?'disabled':''}>Remove</button><button data-do="undo" ${hist.length?'':'disabled'}>Undo</button><button data-do="reset">Start over</button>`}
+  $('tabs').innerHTML='<div role="tablist" aria-label="Posts">'+S.posts.map((p,i)=>`<button role="tab" aria-selected="${i===S.cur}" data-tab="${i}">${esc(pname(p,i))}</button>`).join('')+`</div><div class="acts"><button data-do="add">Add post</button><button data-do="dup">Duplicate</button><button data-do="del" ${S.posts.length<2?'disabled':''}>Remove</button><button data-do="undo" ${hist.length?'':'disabled'}>Undo</button><button data-do="reset">Start over</button></div>`}
 const opt=(v,o)=>o.map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${t}</option>`).join('');
 const inp=(k,l,h='',a='')=>`<label for="f-${k}">${l}${h?`<small>${h}</small>`:''}<input id="f-${k}" data-k="${k}" value="${esc(P()[k])}" ${a}></label>`;
 const chk=(k,l,h)=>`<label class="ck" for="f-${k}"><input type="checkbox" id="f-${k}" data-k="${k}" ${P()[k]?'checked':''}><span>${l}<small>${h}</small></span></label>`;
 const selc=(k,l,o)=>`<label for="f-${k}">${l}<select id="f-${k}" data-k="${k}">${opt(P()[k],o)}</select></label>`;
 function ctl(){const p=P(),open=[...document.querySelectorAll('#ctl details[open]')].map(d=>d.id);
   $('ctl').innerHTML=inp('name','Name of post','','placeholder="As in the recruitment rules" maxlength="120"')+
-  `<div><b style="font-size:15px">Group of the post</b><div class="seg" style="margin-top:4px">${['A','B','C','D'].map(g=>`<button data-g="${g}" aria-pressed="${p.group===g}">${g}</button>`).join('')}</div></div>
+  `<div><b style="font-size:14.5px;font-weight:600">Group of the post</b><div class="seg">${['A','B','C','D'].map(g=>`<button data-g="${g}" aria-pressed="${p.group===g}">${g}</button>`).join('')}</div></div>
   <div class="g2">${inp('n','New vacancies','','type="number" inputmode="numeric" min="0" max="2000"')}${inp('last','Last roster point used','0 if the roster is new','type="number" inputmode="numeric" min="0" max="100"')}</div><p id="ferr" class="err" hidden></p>
-  <div class="g2">${selc('mode','How the posts are filled',[['direct','Direct recruitment'],['promotion','Promotion'],['comp','Compassionate appointment']])}${selc('nature','Nature of vacancies',[['permanent','Permanent'],['temporary','Temporary']])}</div>
+  <div class="g2" style="grid-template-columns:1fr">${selc('mode','How the posts are filled',[['direct','Direct recruitment'],['promotion','Promotion'],['comp','Compassionate appointment']])}${selc('nature','Nature of vacancies',[['permanent','Permanent'],['temporary','Temporary']])}</div>
   <div><details id="d1"><summary>Unfilled vacancies from earlier recruitment</summary><p class="mut">These used up their roster points earlier. They are added in their own category and do not take new points.</p><div id="backs">${p.back.map((b,i)=>`<div class="br"><select aria-label="Backlog category" id="b-c-${i}" data-b="${i}" data-bk="c">${opt(b.c,CATS.map(c=>[c,c]))}</select><select aria-label="Backlog horizontal reservation" id="b-t-${i}" data-b="${i}" data-bk="t">${opt(b.t,TAGS.map(t=>[t,t?TS[t]:'General']))}</select><input aria-label="Backlog number" id="b-n-${i}" type="number" min="0" max="500" inputmode="numeric" data-b="${i}" data-bk="n" value="${esc(b.n)}"><button data-bx="${i}" aria-label="Remove this backlog row">&times;</button></div>`).join('')}</div><button data-do="badd">Add backlog</button></details>
   <details id="d2"><summary>SC or ST vacancies de-reserved earlier</summary><p class="mut">Only where the State Government has issued a de-reservation order. Each one converts the next unreserved point. ${rl(['a62'])}</p><div class="g2">${inp('cfSC','SC de-reserved','','type="number" inputmode="numeric" min="0" max="500"')}${inp('cfST','ST de-reserved','','type="number" inputmode="numeric" min="0" max="500"')}${selc('cfFirst','Which came first',[['SC','SC'],['ST','ST']])}${selc('cfMode','Attach to',[['next','Next unreserved point'],['plain','Next unreserved point with no horizontal reservation']])}</div></details>
   <details id="d3"><summary>Special situations</summary>${chk('ec','Exempted Category applies','Untick only if the Exempted Category Cell confirms it does not apply to this recruitment.')}${chk('pwbd','PwBD reservation applies','Untick only if the post is exempted by a notification under section 34 of the RPwD Act.')}${chk('old','Last point was used before 25.05.2026','The earlier roster gave some points a different category.')}${chk('single','Only one post in this cadre','A single-post cadre raises a separate legal question.')}</details></div>`;
@@ -405,7 +450,7 @@ const plural=(n,w)=>`${n} ${n===1?w:w.endsWith('y')?w.slice(0,-1)+'ies':w+'s'}`;
 const active=()=>S.posts.map((p,i)=>({p,i,r:allot(p)})).filter(x=>x.p.mode==='direct'&&x.r.total);
 // Main (vertical) categories run down the side; horizontal reservations run across the top.
 function matrix(r){const m=r.m,ts=TAGS.filter(t=>t===''||rowT(m,t));
-  return`<table><thead><tr><th>Category</th>${ts.map(t=>`<th>${TS[t]||'General'}</th>`).join('')}<th>Total</th></tr></thead><tbody>${CATS.map(c=>`<tr><td>${c}</td>${ts.map(t=>`<td>${m[t][c]||0}</td>`).join('')}<td><b>${col(m,c)}</b></td></tr>`).join('')}<tr><td><b>Total</b></td>${ts.map(t=>`<td><b>${rowT(m,t)}</b></td>`).join('')}<td><b>${r.total}</b></td></tr></tbody></table>`}
+  return`<table><thead><tr><th>Category</th>${ts.map(t=>`<th>${TS[t]||'General'}</th>`).join('')}<th>Total</th></tr></thead><tbody>${CATS.map(c=>`<tr><td><span class="cat ${c}">${c}</span></td>${ts.map(t=>`<td class="${m[t][c]?'':'z'}">${m[t][c]||0}</td>`).join('')}<td><b>${col(m,c)}</b></td></tr>`).join('')}<tr><td><b>Total</b></td>${ts.map(t=>`<td><b>${rowT(m,t)}</b></td>`).join('')}<td><b>${r.total}</b></td></tr></tbody></table>`}
 function blocked(p){return p.mode==='promotion'?'This roster is for direct recruitment. In promotion, reservation is for SC and ST only and follows the separate 50-point roster in Schedule II of the 1976 Act.':p.mode==='comp'?'Compassionate appointments (death in harness, or retirement on permanent incapacitation) are not advertised, and names are not called from the Exempted Category Cell (para 6). Follow the compassionate appointment rules and ask the Labour Department how to show the appointment on the roster.':''}
 
 function draw(){
@@ -416,9 +461,9 @@ function draw(){
   $('sum').textContent=b||(r.n?`Points ${r.start} to ${r.end}${r.n>100?`, over ${Math.ceil((int(p.last,0,100)%100+r.n)/100)} cycles`:r.end<r.start||r.n===100&&r.start>1?', passing 100':''}. The next recruitment starts at point ${r.next}.`:r.bn?`${plural(r.bn,'backlog vacancy')}. No new roster points are used.`:'Enter the number of vacancies.');
   $('bar').innerHTML=b||!r.total?'':CATS.filter(c=>col(r.m,c)).map(c=>`<div class="${c}" style="flex:${col(r.m,c)} 1 44px"><b>${col(r.m,c)}</b>${c}</div>`).join('');
   const hit={};if(!b)r.list.forEach(x=>hit[x.p]=hit[x.p]||x);
-  $('map').innerHTML=ROSTER.map(x=>{const h=hit[x.p],t=h?h.t:tagFor(x.t,p),c=h?h.c:x.c;return`<button data-pt="${x.p}" class="${h?'on '+c:''} ${t?'tag':''} ${h&&x.p===r.start?'first':''}" aria-label="Point ${x.p}, ${CN[c]}${t?', '+TN[t]:''}${h?', used now':''}">${x.p}</button>`}).join('');
+  $('map').innerHTML=ROSTER.map(x=>{const h=hit[x.p],t=h?h.t:tagFor(x.t,p),c=h?h.c:x.c;return`<button data-pt="${x.p}" class="${h?'on '+c:''} ${h&&x.p===r.start?'first':''}" style="--k:var(--${c})" aria-label="Point ${x.p}, ${CN[c]}${t?', '+TN[t]:''}${h?', used now':''}"><b>${x.p}</b><i>${c}${t?` <u>${TM[t]}</u>`:''}</i></button>`}).join('');
   $('srule').innerHTML=rl(p.mode==='promotion'?['s2i','r3']:p.mode==='comp'?['n6']:['s4','n1','a4']);
-  if(!$('info').dataset.pt)$('info').textContent='Coloured points are used now; the yellow ring is the starting point; a corner mark means a horizontal reservation applies. Tap any point to read it.';else info(+$('info').dataset.pt);
+  if(!$('info').dataset.pt)$('info').textContent='EC: Exempted Category. ExS: ex-serviceman. PwBD: person with benchmark disability. Sport: meritorious sportsperson.';else info(+$('info').dataset.pt);
   // Break-up
   $('matrix').innerHTML=b?'':matrix(r);
   $('bnote').textContent=b||`${pname(p,S.cur)}: ${plural(r.n,'new vacancy')}${r.bn?` and ${plural(r.bn,'backlog vacancy')}`:''}.`;
@@ -428,7 +473,7 @@ function draw(){
 
 function info(n){const x=ROSTER[n-1],p=P(),t=tagFor(x.t,p),h=blocked(p)?null:allot(p).list.find(y=>y.p===n);
   const raw={E:' (E.C.)',C:' (Ex-Serviceman in Group-C Post)',D:' (Ex-Serviceman in Group-D Post)',P:' (PwBD)',S:' (Meritorious Sportsperson)','':''}[x.t];
-  $('info').dataset.pt=n;$('info').innerHTML=`<b style="color:var(--ink)">Point ${n}: ${CN[x.c]}${raw}.</b> `+(x.t&&!t?`The horizontal reservation does not apply to this post, so any ${x.c==='UR'?'candidate on merit':x.c+' candidate'} can fill it.`:t?`For this Group ${p.group} post it goes to: ${CN[x.c]}, ${TN[t]}.`:'No horizontal reservation.')+(h?.cf?` Used for ${h.c} carried forward from a de-reserved vacancy.`:'')+(h?'':' Not used in this recruitment.')+'<br>'+rl(['n1',...({E:['n6'],C:['n3','ex4'],D:['n3','ex4'],P:['n2a'],S:['n4']}[x.t]||[])])}
+  document.querySelectorAll('#map button').forEach(b=>b.classList.toggle('pick',+b.dataset.pt===n));$('info').dataset.pt=n;$('info').innerHTML=`<b style="color:var(--ink)">Point ${n}: ${CN[x.c]}${raw}.</b> `+(x.t&&!t?`The horizontal reservation does not apply to this post, so any ${x.c==='UR'?'candidate on merit':x.c+' candidate'} can fill it.`:t?`For this Group ${p.group} post it goes to: ${CN[x.c]}, ${TN[t]}.`:'No horizontal reservation.')+(h?.cf?` Used for ${h.c} carried forward from a de-reserved vacancy.`:'')+(h?'':' Not used in this recruitment.')+'<br>'+rl(['n1',...({E:['n6'],C:['n3','ex4'],D:['n3','ex4'],P:['n2a'],S:['n4']}[x.t]||[])])}
 
 function checks(p,r,b){const L=[],add=(t,d,m,q)=>L.push([t,d,m,q]);
   if(b)add('This roster does not produce the break-up',b,1,p.mode==='promotion'?['s2i','r3']:['n6']);
@@ -449,7 +494,7 @@ function checks(p,r,b){const L=[],add=(t,d,m,q)=>L.push([t,d,m,q]);
     if(!r.bn&&!+p.cfSC&&!+p.cfST)add('Backlog entered as nil','Check the register for unfilled reserved vacancies. If there are any, enter them above.',0,['a61', 'pw2']);
     if(int(p.last,0,100)===0)add('Fresh roster assumed','Start at point 1 only if no direct recruitment to this post has used the roster before.',0,['s4']);
     add('Consult the register, then sign it','Check the register before the appointment and enter it immediately after. Also confirm finance sanction, the recruitment rules and the recruiting body, and look for any roster amendment after 25.05.2026.',0,['s3', 'a7'])}
-  L.sort((a,b)=>(b[2]||0)-(a[2]||0));$('checks').innerHTML=L.map(([t,d,m,q])=>`<li class="${m?'must':''}"><b>${esc(t)}</b>${esc(d)} ${rl(q)}</li>`).join('')}
+  L.sort((a,b)=>(b[2]||0)-(a[2]||0));$('mustn').textContent=L.filter(x=>x[2]).length||'';$('checks').innerHTML=L.map(([t,d,m,q])=>`<li class="${m?'must':''}"><b>${esc(t)}</b>${esc(d)} ${rl(q)}</li>`).join('')}
 
 function tiles(p,r,b){const L=b?[]:r.list;
   if(!L.some(x=>x.key===sel))sel=L.find(x=>x.t)?.key||L[0]?.key||null;
