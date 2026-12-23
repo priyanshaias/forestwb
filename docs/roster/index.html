@@ -24,8 +24,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:8px 6px;text-align:right
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 3px}th{white-space:normal}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="band" style="padding-bottom:18px"><h1>Vacancy roster tool</h1>
-<p class="lead mut">West Bengal Model 100-Point Roster, Labour Department Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026. Fill in the post; the break-up, checks and register update as you type. Tap any underlined rule to read its exact words and open the source.</p></header>
+<header class="band" style="padding-bottom:18px"><h1>Vacancy roster tool</h1></header>
 
 <style>
 #work{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){#work{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
@@ -50,16 +49,16 @@ table{border-collapse:collapse;width:100%}th,td{padding:8px 6px;text-align:right
 <section class="band" id="s-break"><h2>Category-wise break-up</h2><p class="mut" id="bnote"></p><div class="scroll" id="matrix"></div></section>
 
 <style>#checks{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));padding:0;list-style:none;margin-block:12px 0}#checks li{padding:12px 0;border-top:1px solid var(--line)}#checks b{display:block}#checks .must b::before{content:"Must resolve: ";color:var(--warn)}</style>
-<section class="band slab"><h2>Check before you go ahead</h2><p class="mut">Worked out from your entries. Items marked “must resolve” can change the numbers.</p><ul id="checks"></ul></section>
+<section class="band slab"><h2>Check before you go ahead</h2><ul id="checks"></ul></section>
 
 <style>#tiles{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin-block:14px}#tiles button{color:#fff;border:0;text-align:left;padding:8px 10px;line-height:1.25;min-height:74px;font-size:14px;font-weight:500}#tiles b{display:block;font-size:18px}#tiles .sel{box-shadow:0 0 0 3px var(--yel),0 0 0 5px #111}#tiles .m1,#tiles .m2{background-image:repeating-linear-gradient(135deg,transparent 0 7px,#0005 7px 14px)}
 #out{display:grid;gap:14px}#act{background:var(--slab);padding:18px}#log td{text-align:left;vertical-align:top}</style>
-<section class="band"><h2>If a suitable candidate is not found</h2><p class="mut lead">Tap a vacancy and mark what happened after selection. The tool shows who can fill it next, or who has to decide, and notes it in the register.</p><div id="tiles"></div><div id="out"><div id="act"></div><div id="log" class="scroll"></div></div></section>
+<section class="band"><h2>If a suitable candidate is not found</h2><div id="tiles"></div><div id="out"><div id="act"></div><div id="log" class="scroll"></div></div></section>
 
 <style>.rl{min-height:32px;padding:2px 4px;border:0;background:none;color:light-dark(#0b57d0,#9cc0ff);text-decoration:underline;text-underline-offset:3px;font-size:15px;text-align:left}
 #rules{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
 dialog{border:0;padding:0;max-width:min(620px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 20px 60px #0008}dialog::backdrop{background:#0009}#box{padding:22px}#box blockquote{margin:12px 0;padding:14px 16px;background:var(--slab);font-size:17px;white-space:pre-line}#box a{color:light-dark(#0b57d0,#9cc0ff);font-weight:600;overflow-wrap:anywhere}</style>
-<section class="band slab"><h2>Rules used</h2><p class="mut lead">Tap a rule to read its exact words and open the source at the right page.</p><div id="rules"></div>
+<section class="band slab"><h2>Rules used</h2><div id="rules"></div>
 <h3 style="margin-top:22px">What no rule here settles</h3><p class="lead">Fallback for ex-serviceman points outside EWS and for sportsperson points; carry forward of OBC and EWS vacancies; what follows when no unreserved candidate is found. The tool says “No rule found” for these and names the department to ask. A <a href="https://wbiwd.gov.in/uploads/circular/circ_1773037973.pdf">State guideline on PwBD points</a> exists but could not be opened when this tool was made on 23.12.2026: read it before filling a PwBD point.</p></section>
 
 <style>#rh{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-block:14px}#rauto{margin-block:0 14px}
@@ -422,7 +421,7 @@ function draw(){
   if(!$('info').dataset.pt)$('info').textContent='Coloured points are used now; the yellow ring is the starting point; a corner mark means a horizontal reservation applies. Tap any point to read it.';else info(+$('info').dataset.pt);
   // Break-up
   $('matrix').innerHTML=b?'':matrix(r);
-  $('bnote').textContent=b||`${pname(p,S.cur)}: ${plural(r.n,'new vacancy')}${r.bn?` and ${plural(r.bn,'backlog vacancy')}`:''}. Main (vertical) categories run down the side and horizontal reservations run across. Horizontal reservations sit inside the main categories, so every total counts a vacancy once.`;
+  $('bnote').textContent=b||`${pname(p,S.cur)}: ${plural(r.n,'new vacancy')}${r.bn?` and ${plural(r.bn,'backlog vacancy')}`:''}.`;
   const act=active();
   if(!b&&S.posts.length>1&&act.length>1){const m={};TAGS.forEach(t=>{m[t]={};CATS.forEach(c=>m[t][c]=act.reduce((s,x)=>s+x.r.m[t][c],0))});$('matrix').innerHTML+=`<h3 style="margin-top:22px">All ${act.length} posts together</h3>`+matrix({m,total:act.reduce((s,x)=>s+x.r.total,0)})}
   checks(p,r,b);tiles(p,r,b);register(p,r,b);save()}
@@ -481,7 +480,7 @@ function regHead(){const p=P(),h=(k,l,v,a)=>`<label for="h-${k}">${l}<input id="
   $('rh').innerHTML=h('dept','Name of the Department',S.hd.dept,'data-h')+h('office','Name of office',S.hd.office,'data-h')+h('pay','Scale of Pay',p.pay,'data-q')+h('posts','Total No. of Sanctioned Posts',p.posts,'data-q')}
 const PER=25;
 function register(p,r,b){const R=b?[]:regRows(p,r),pages=Math.ceil(R.length/PER);pg=Math.min(pg,Math.max(0,pages-1));
-  $('rnote').textContent=b?(p.mode==='promotion'?'This tool prepares the direct recruitment register only. Promotion needs its own register with the 50-point roster.':'No register is prepared for this mode here.'):'In the Appendix I format, prefilled from your entries above. Column 3A is an added column, not part of the official form. Fill in the rest as appointments are made.';
+  $('rnote').textContent=b?(p.mode==='promotion'?'This tool prepares the direct recruitment register only. Promotion needs its own register with the 50-point roster.':'No register is prepared for this mode here.'):'';
   $('rrules').innerHTML=rl(['r3','ap1','s3','a12','a7']);
   $('rauto').innerHTML=b?'':`<b>${esc(pname(p,S.cur))}</b>. Group of Service: ${p.group}. Direct recruitment, ${p.nature} vacancies. Percentage of reservation: (a) Scheduled Castes 22%, (b) Scheduled Tribes 6%.`;
   $('rbtn').innerHTML=R.length?(dl?'<button data-do="pdf" class="pri">Download PDF</button><button data-do="docx" class="pri">Download Word (.docx)</button><button data-do="csv">Download for Excel (.csv)</button>':'')+'<button data-do="copy">Copy register</button><button data-do="filld">Copy first vacancy date to all rows</button>':'';
