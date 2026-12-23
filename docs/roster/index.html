@@ -1,56 +1,562 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vacancy roster · Directorate of Forests, West Bengal</title>
-<meta name="description" content="See which roster points your vacancies take, for appointment and for promotion.">
-<link rel="icon" href="../assets/emblem.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="roster.css">
-</head>
-<body>
-<header class="top"><div class="in">
-  <img src="../assets/emblem.svg" alt="" class="mark">
-  <div class="brand">Directorate of Forests<small>Government of West Bengal</small></div>
-</div></header>
-<main class="in">
-  <h1>Vacancy roster</h1>
-  <div class="tabs" role="group" aria-label="Which roster">
-    <button type="button" data-kind="appointment">Appointment <small>100 points</small></button>
-    <button type="button" data-kind="promotion">Promotion <small>50 points</small></button>
-  </div>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vacancy roster tool</title>
+<meta name="claude:search" content="Interactive calculator for the West Bengal Model 100-Point Roster of 25.05.2026. Enter the post group, last roster point used and number of vacancies to get the category-wise break-up, a coloured 100-point map, automatic checks, fallback steps when no candidate is found, clickable quotations of each rule with a link to its source, and a prefilled appointment register to download as PDF or Word. Also a reservation roster or vacancy break-up calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ee);--mut:light-dark(#55554f,#b5b5ac);--slab:light-dark(#e6e6e2,#2a2a28);--field:light-dark(#fff,#111110);--line:light-dark(#8b8b84,#6d6d66);--yel:#ffe600;--UR:#4a4a46;--SC:#0b57d0;--ST:#0b7a4b;--OBC:#b3400a;--EWS:#8a2ba8;--warn:light-dark(#a11212,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.band>.lead{max-width:1240px;padding-right:max(0px,calc(100% - 68ch))}.slab{background:var(--slab)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:600;margin-block:0 8px}h2{font-size:26px;line-height:1.15;font-weight:600;margin-block:0 6px}h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin-block:0 12px}.mut{color:var(--mut);font-size:15px}.lead{max-width:68ch}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--field);border-radius:4px;padding:8px 12px;width:100%}
+button{cursor:pointer;width:auto;font-weight:600}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],button[aria-selected=true],.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px}label small{display:block;font-weight:400;color:var(--mut);font-size:14px}label>input,label>select,label>textarea{margin-top:4px;font-weight:400;font-size:16px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding-block:8px}.ck input{width:22px;height:22px;min-height:22px;flex:none;margin:1px 0 0;accent-color:var(--SC)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:end}
+details{border-top:1px solid var(--line);padding-block:4px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:22px;font-size:20px}details[open]>summary::before{content:"\2212"}
+table{border-collapse:collapse;width:100%}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 3px}th{white-space:normal}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="band" style="padding-bottom:18px"><h1>Vacancy roster tool</h1>
+<p class="lead mut">West Bengal Model 100-Point Roster, Labour Department Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026. Fill in the post; the break-up, checks and register update as you type. Tap any underlined rule to read its exact words and open the source.</p></header>
 
-  <section class="ask" aria-label="Your vacancies">
-    <label id="groupBox">Post group
-      <select id="group"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
-    <div class="num"><label for="last">Last point used</label>
-      <span><button type="button" data-step="last,-1" aria-label="One point back">−</button><input id="last" type="number" inputmode="numeric" min="0"><button type="button" data-step="last,1" aria-label="One point on">+</button></span></div>
-    <div class="num"><label for="count">Vacancies to fill</label>
-      <span><button type="button" data-step="count,-1" aria-label="One vacancy fewer">−</button><input id="count" type="number" inputmode="numeric" min="1"><button type="button" data-step="count,1" aria-label="One vacancy more">+</button></span></div>
-    <p class="hint">Enter 0 for a new register.</p>
-  </section>
+<style>
+#work{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){#work{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+#ctl{display:grid;gap:14px;align-content:start}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#sum{font-size:clamp(20px,3vw,26px);line-height:1.25;font-weight:600;margin-bottom:12px}
+#bar{display:flex;gap:2px;margin-bottom:14px}#bar div{color:#fff;padding:8px 4px;text-align:center;font-weight:700;font-size:14px;line-height:1.2}#bar b{display:block;font-size:22px}
+#map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+#map button{min-height:0;height:clamp(32px,4.2vw,44px);padding:0;border:0;border-radius:2px;font-size:13px;font-weight:600;background:light-dark(#fff,#3a3a37);color:var(--mut);position:relative}
+#map .on{color:#fff}#map .tag::after{content:"";position:absolute;right:0;top:0;border:5px solid;border-color:currentColor currentColor transparent transparent}
+#map .first{box-shadow:0 0 0 3px var(--yel),0 0 0 4px #111;z-index:1}
+#info{min-height:78px;padding-top:12px}
+.UR{background:var(--UR)!important}.SC{background:var(--SC)!important}.ST{background:var(--ST)!important}.OBC{background:var(--OBC)!important}.EWS{background:var(--EWS)!important}
+.err{color:var(--warn);font-weight:600}
+.br{display:grid;grid-template-columns:1fr 1fr 70px 44px;gap:6px;margin-bottom:6px}.br button{padding:0}
+</style>
+<main>
+<section class="band slab"><div class="row" id="tabs" role="tablist" aria-label="Posts" style="margin-bottom:18px"></div>
+<div id="work"><div id="ctl"></div>
+<div><p id="sum" aria-live="polite" style="margin-bottom:2px"></p><p id="srule"></p><div id="bar"></div><div id="map" aria-label="Roster map, points 1 to 100"></div><div id="info" class="mut"></div></div></div></section>
 
-  <section class="answer" aria-live="polite">
-    <p id="sentence"></p>
-    <div id="split" class="split"></div>
-    <p id="specials" class="hint"></p>
-  </section>
+<section class="band" id="s-break"><h2>Category-wise break-up</h2><p class="mut" id="bnote"></p><div class="scroll" id="matrix"></div></section>
 
-  <div class="work">
-    <section>
-      <div id="legend" class="legend" role="group" aria-label="Show one category"></div>
-      <div id="board" class="board"></div>
-      <p class="hint" id="boardHint"></p>
-    </section>
-    <aside id="detail" class="detail" aria-live="polite"></aside>
-  </div>
+<style>#checks{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));padding:0;list-style:none;margin-block:12px 0}#checks li{padding:12px 0;border-top:1px solid var(--line)}#checks b{display:block}#checks .must b::before{content:"Must resolve: ";color:var(--warn)}</style>
+<section class="band slab"><h2>Check before you go ahead</h2><p class="mut">Worked out from your entries. Items marked “must resolve” can change the numbers.</p><ul id="checks"></ul></section>
 
+<style>#tiles{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin-block:14px}#tiles button{color:#fff;border:0;text-align:left;padding:8px 10px;line-height:1.25;min-height:74px;font-size:14px;font-weight:500}#tiles b{display:block;font-size:18px}#tiles .sel{box-shadow:0 0 0 3px var(--yel),0 0 0 5px #111}#tiles .m1,#tiles .m2{background-image:repeating-linear-gradient(135deg,transparent 0 7px,#0005 7px 14px)}
+#out{display:grid;gap:14px}#act{background:var(--slab);padding:18px}#log td{text-align:left;vertical-align:top}</style>
+<section class="band"><h2>If a suitable candidate is not found</h2><p class="mut lead">Tap a vacancy and mark what happened after selection. The tool shows who can fill it next, or who has to decide, and notes it in the register.</p><div id="tiles"></div><div id="out"><div id="act"></div><div id="log" class="scroll"></div></div></section>
+
+<style>.rl{min-height:32px;padding:2px 4px;border:0;background:none;color:light-dark(#0b57d0,#9cc0ff);text-decoration:underline;text-underline-offset:3px;font-size:15px;text-align:left}
+#rules{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
+dialog{border:0;padding:0;max-width:min(620px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 20px 60px #0008}dialog::backdrop{background:#0009}#box{padding:22px}#box blockquote{margin:12px 0;padding:14px 16px;background:var(--slab);font-size:17px;white-space:pre-line}#box a{color:light-dark(#0b57d0,#9cc0ff);font-weight:600;overflow-wrap:anywhere}</style>
+<section class="band slab"><h2>Rules used</h2><p class="mut lead">Tap a rule to read its exact words and open the source at the right page.</p><div id="rules"></div>
+<h3 style="margin-top:22px">What no rule here settles</h3><p class="lead">Fallback for ex-serviceman points outside EWS and for sportsperson points; carry forward of OBC and EWS vacancies; what follows when no unreserved candidate is found. The tool says “No rule found” for these and names the department to ask. A <a href="https://wbiwd.gov.in/uploads/circular/circ_1773037973.pdf">State guideline on PwBD points</a> exists but could not be opened when this tool was made on 23.12.2026: read it before filling a PwBD point.</p></section>
+
+<style>#rh{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-block:14px}#rauto{margin-block:0 14px}
+#reg{border:1px solid var(--line)}#reg th{vertical-align:bottom;font-size:14px;text-align:left;white-space:normal;background:var(--slab)}#reg td{text-align:left;vertical-align:top;padding:6px}#reg .no{font-weight:400;color:var(--mut)}#reg .nw{background:light-dark(#fff7b0,#4a4400);color:var(--ink)}#reg input,#reg select,#reg textarea{padding:6px 8px;font-size:16px;margin:0}#reg textarea{min-height:92px;resize:vertical;line-height:1.35}#reg td>*+*{margin-top:6px}#reg .cat{display:inline-block;color:#fff;padding:3px 8px;font-weight:600}
+@media(min-width:760px){#reg{width:1500px;table-layout:fixed}#reg th:nth-child(1),#reg th:nth-child(6){width:165px}#reg th:nth-child(2){width:80px}#reg th:nth-child(3){width:150px}#reg th:nth-child(4){width:150px}#reg th:nth-child(5){width:210px}#reg th:nth-child(7){width:220px}#reg th:nth-child(8){width:250px}}
+@media(max-width:759px){#reg,#reg tbody,#reg tr,#reg td{display:block}#reg thead{display:none}#reg tr{border-bottom:6px solid var(--slab);padding:10px 8px}#reg td{border:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;padding:5px 0;align-items:start;font-size:16px}#reg td::before{content:attr(data-l);font-size:14px;color:var(--mut)}#reg td>*{grid-column:2;justify-self:start}}</style>
+<section class="band" id="s-reg"><h2>Register of appointment</h2><p class="mut lead" id="rnote"></p><p id="rrules"></p>
+<div id="rh"></div><p id="rauto"></p><div class="row" id="rbtn" style="margin-bottom:10px"></div><p id="msg" class="mut" role="status"></p>
+<div class="scroll"><table id="reg"></table></div><div class="row" id="rpage" style="margin-top:12px"></div>
+<p class="mut lead" style="margin-top:14px">What you type is kept only in this browser. Save a file to keep a record; the signed register remains the official one.</p></section>
+<dialog id="dlg" aria-labelledby="bt"><div id="box"></div></dialog>
 </main>
-<footer class="foot">For learning and checking. The signed register and the published orders decide.</footer>
-<script src="engine.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<script>
+/*ENGINE*/
+// Category and tag of each point, copied from the gazette in order.
+// Tags: E Exempted Category, C ex-serviceman in Group C, D ex-serviceman in Group D, P PwBD, S sportsperson.
+const ROSTER=`SC UR EWS.E ST UR.D UR SC.E UR OBC UR.E
+SC.C UR.P UR.E UR SC UR.E EWS.D SC OBC.E UR.E
+SC.D UR.C UR ST EWS UR UR.E SC.E OBC UR
+UR.D SC UR.S EWS.E UR SC UR UR UR.E SC
+UR UR.P ST.E EWS UR.E UR SC.E UR OBC.D UR.E
+SC UR UR.E ST.D EWS UR SC.E UR.C OBC UR.E
+SC EWS UR.D UR.E SC UR.S UR.E SC OBC.E UR
+SC.D UR.P UR.E ST EWS.C UR.E UR SC.E UR UR
+UR.C SC UR.D UR EWS.E SC.E UR.E UR OBC SC.P
+UR UR ST.E UR.D EWS UR SC.E UR UR UR.E`.split(/\s+/).map((s,i)=>{const[c,t='']=s.split('.');return{p:i+1,c,t}});
+const CATS=['UR','SC','ST','OBC','EWS'],TAGS=['','E','X','P','S'];
+const CN={UR:'Unreserved',SC:'Scheduled Caste',ST:'Scheduled Tribe',OBC:'OBC',EWS:'EWS'};
+const TN={'':'General',E:'Exempted Category',X:'Ex-serviceman',P:'PwBD',S:'Meritorious sportsperson'},TS={'':'',E:'E.C.',X:'Ex-serv.',P:'PwBD',S:'Sports'};
+const int=(v,lo,hi)=>{const n=Math.floor(Number(v));return Number.isFinite(n)?Math.min(hi,Math.max(lo,n)):lo};
+// The tag that really applies to this post: '' means the point is filled from its main category.
+function tagFor(t,o){
+  if(t==='C'||t==='D')return o.group===t?'X':'';
+  if(t==='E')return o.ec?'E':'';
+  if(t==='P')return o.pwbd?'P':'';
+  if(t==='S')return o.group==='A'?'':'S';
+  return''}
+function allot(o){
+  const last=int(o.last,0,100),n=int(o.n,0,2000),list=[];
+  for(let i=0;i<n;i++){const k=last+i,r=ROSTER[k%100];
+    list.push({key:Math.floor(k/100)+'-'+r.p,p:r.p,base:r.c,c:r.c,raw:r.t,t:tagFor(r.t,o),cf:false})}
+  // De-reserved SC and ST vacancies attach to the next unreserved points.
+  const a=int(o.cfSC,0,500),b=int(o.cfST,0,500);
+  const q=o.cfFirst==='ST'?[...Array(b).fill('ST'),...Array(a).fill('SC')]:[...Array(a).fill('SC'),...Array(b).fill('ST')];
+  for(const x of list){if(!q.length)break;if(x.base==='UR'&&(o.cfMode!=='plain'||!x.t)){x.c=q.shift();x.cf=true}}
+  const back=(o.back||[]).map(x=>({c:x.c,t:x.t,n:int(x.n,0,500)})).filter(x=>x.n);
+  const m={};for(const t of TAGS){m[t]={};for(const c of CATS)m[t][c]=0}
+  const fresh=JSON.parse(JSON.stringify(m));
+  for(const x of list){m[x.t][x.c]++;fresh[x.t][x.c]++}
+  for(const x of back)m[x.t][x.c]+=x.n;
+  const bn=back.reduce((s,x)=>s+x.n,0),end=n?((last+n-1)%100)+1:last;
+  return{list,back,m,fresh,n,bn,total:n+bn,left:{SC:q.filter(x=>x==='SC').length,ST:q.filter(x=>x==='ST').length},start:last%100+1,end,next:end%100+1}}
+const col=(m,c)=>TAGS.reduce((s,t)=>s+m[t][c],0),rowT=(m,t)=>CATS.reduce((s,c)=>s+m[t][c],0);
+// status 1: nobody with the tag. status 2: nobody in the main category.
+function outcome(x,s){
+  const N=CN[x.c];
+  if(s===1&&x.t==='E')return x.c==='UR'?['Fill','May be filled by an unreserved candidate outside the Exempted Category.',['n8b']]:['Fill',`Fill with a non-Exempted Category ${N} candidate. The point stays ${x.c}.`,x.c==='EWS'?['n9']:['n8a']];
+  if(s===1&&x.t==='X')return x.c==='EWS'?['Fill','Fill with an EWS candidate who is not an ex-serviceman.',['n9']]:['Refer',`No rule found for this fallback. Keep the point ${x.c} and get the Finance Department's view on the 1982 Rules before filling it.`,['n3','ex4']];
+  if(s===1&&x.t==='P')return['Carry forward','Carry the PwBD vacancy to the next recruitment year. If still unfilled, interchange among the five disability categories; only then appoint a person without disability.'+(x.c==='SC'?' The point stays SC.':''),['pw2','n2a']];
+  if(s===1&&x.t==='S')return['Refer','No rule found for this fallback. Check the sportsperson notification with the Labour Department.',['n4']];
+  if(s===2&&(x.c==='SC'||x.c==='ST'))return['Keep vacant',`Leave it unfilled. If it must be filled in public interest, refer it for de-reservation to the State Government, or to an authority it has empowered by notification. If de-reserved, enter it under “${x.c} de-reserved” next time.`,['a61','a62','a62p']];
+  if(s===2&&x.c==='UR')return['Re-advertise','No rule found. As a working approach, re-advertise as a backlog vacancy; the roster point is already used.',[]];
+  if(s===2)return['Refer',`No rule found that lets a vacant ${x.c} point go to another category. Keep it ${x.c} and take instructions from the ${x.c==='OBC'?'Backward Classes Welfare':'Personnel and Administrative Reforms'} Department.`,x.c==='EWS'?['n9']:['n5','n8a']];
+  return null}
+/*END*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Exact words of each rule: [short name, instrument, link, PDF page, quotation, plain meaning]
+const RULES={
+"n1": [
+"Para 1",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+1,
+"the Governor is pleased to prescribe and update the following Model 100-Point Roster showing therein the points reserved for the Scheduled Castes, Scheduled Tribes, Others Backward Classes, Persons with Disabilities, Ex-servicemen, the Exempted Categories and Economically Weaker Section (EWS), for the guidance of the appointing authorities",
+"Every point from 1 to 100 has a fixed category. The list runs from page 1 to page 4."
+],
+"n2a": [
+"Para 2(a)",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+4,
+"Four roster points reserved for the PwBDs in the Model 100 point Roster will be generic in nature and hence not earmarked disability category wise. Disability category wise allocation will be determined only at the stage of recruitment, based on actual appointments and maintenance of a disability category wise register in every Government establishment.",
+"The type of disability is decided at recruitment, from a separate disability-wise register."
+],
+"n3": [
+"Para 3",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+4,
+"(a) vacancies in Group ‘C’ Post at 11th, 22nd, 58th, 75th and 81st points and (b) vacancies in Group-‘D’ Posts at 5th, 17th, 21st, 31st, 49th, 54th, 63rd, 71st, 83rd and 94th points of the above 100-Points Roster in State Services and Posts, Group-C and Group-D including those filled up through the P.S.C., West Bengal shall be filled up by ex-servicemen subject to the provisions of Rule-4",
+"Ex-servicemen get 5 points in Group C and 10 in Group D. None in Groups A and B."
+],
+"n4": [
+"Para 4",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+4,
+"the vacancies in Group ‘B’, ‘C’ and ‘D’ posts at 33rd and 66th points of the above 100-Point Roster shall be filled up from the meritorious sportspersons according to the provisions of this Department Notification No. 49-Emp/1M-25/98, dated 01-03-2011 read with Labr/209-Emp/1M-17/2014(Pt.-I) dated 21-07-2016.",
+"Points 33 and 66, except in Group A."
+],
+"n5": [
+"Para 5",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+4,
+"the Governor is pleased to reserve 7% of vacancies in services and posts for the Other Backward Classes",
+"OBC reservation is 7%, for direct recruitment, under No. 945-BCW/MR-23/2026 dated 18.05.2026."
+],
+"n6": [
+"Para 6",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+4,
+"All appointing authorities should obtain names from Exempted Category cell under the Directorate of Employment, West Bengal, to fill up the vacancies meant for Exempted Category Candidates in the above roster except the cases of Employment on compassionate ground viz. death-in-harness and premature retirement due to permanent incapacitation.",
+"Ask the Exempted Category Cell for names. Compassionate cases are the exception."
+],
+"n7": [
+"Para 7",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+4,
+"The relevant Notifications issued by the competent authorities relaxing upper age limits for SC, ST, Other Backward Classes, Persons with Disabilities, Ex-Servicemen and Exempted Category Candidates may be kept in view",
+"Apply the age relaxation orders for each category."
+],
+"n8a": [
+"Para 8(a)",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+5,
+"In case of non-availability of a suitable Exempted Category Candidate belonging to SC, ST or OBC or any of such reserved point, the said vacancy shall be filled up by a Non-Exempted Category Candidate belonging to SC, ST or OBC, as the case may be.",
+"The point stays SC, ST or OBC. Only the Exempted Category condition falls away."
+],
+"n8b": [
+"Para 8(b)",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+5,
+"In case suitable unreserved exempted category candidates are not available the vacancies meant for unreserved Exempted Category candidates in the ‘Model 100-Point Roster of vacancies’ may be filled up by way of recruitment of candidates belonging to Unreserved non-Exempted Categories.",
+"An unreserved E.C. point may go to an unreserved candidate outside the Exempted Category."
+],
+"n9": [
+"Para 9",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+5,
+"in case of non-availability of a suitable Ex-Serviceman candidate belonging to EWS category for Roster Point Nos. 17 and 75, the said two vacancies shall be filled up by a non-Ex-Serviceman candidate belonging to EWS category. Similarly, in case of non-availability of a suitable Exempted Category candidate belonging to EWS category for Roster Point Nos. 3, 34 and 85, the said three vacancies shall be filled up by a non-Exempted Category candidate belonging to EWS category.",
+"The point always stays EWS."
+],
+"n10": [
+"Para 10",
+"Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026",
+"https://dl3ei8j1uehvu.cloudfront.net/wp-content/uploads/2026/07/20120953/New-100-point-Roster.pdf",
+5,
+"This order issues in supersession of this Department’s Notification No. Labr/20-EMP/EC/1M-01/2025 dated 27.01.2026.",
+"The earlier roster no longer applies. Nothing is said about how a running roster moves over."
+],
+"a4": [
+"Section 4(1)(a)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+2,
+"subject to the other provisions of this Act twenty-two per cent of the vacancies shall be reserved for candidates belonging to Scheduled Castes and six per cent for candidates belonging to Scheduled Tribes, in the manner set out in Schedule I",
+"SC 22% and ST 6% in direct recruitment."
+],
+"a42": [
+"Section 4(2)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+3,
+"The member of any Scheduled Caste or Scheduled Tribe candidate qualifying on merit for appointment to any unreserved vacancy in a service or post in any establishment to be filled up by direct recruitment shall not be deducted from the quota reserved in such service or post for such candidate under sub-section (1).",
+"Selection on own merit does not use up the reserved quota."
+],
+"a61": [
+"Section 6(1)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+4,
+"There shall be no de-reservation of any reserved vacancy by any appointing authority in any post in an establishment which is required to be filled up by direct recruitment. In the absence of qualified Scheduled Caste or Scheduled Tribe candidate, as the case may be, to fill up such vacancy, such vacancy shall remain unfilled.",
+"The office cannot de-reserve. The seat stays vacant."
+],
+"a62": [
+"Section 6(2)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+4,
+"the appointing authority shall refer the vacancy to the State Government for dereservation. Upon such reference, the State Government may, if it is satisfied that it is necessary or expedient so to do, by order, de-reserve the vacancy, subject to the condition that the reservation against the vacancy so dereserved shall be carried forward against the subsequent unreserved vacancy.",
+"This applies when filling the seat is necessary in the public interest. The next unreserved vacancy then becomes SC or ST."
+],
+"a62p": [
+"Section 6(2), second proviso",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+4,
+"the State Government may, if it considers it necessary or expedient so to do, by notification in the Official Gazette, empower any other authority not below the rank of District Magistrate and District Commissioner for Reservation to exercise the power of the State Government to de-reserve a reserved vacancy under this sub-section.",
+"Check whether such a notification exists for your district."
+],
+"a7": [
+"Section 7",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+6,
+"If an appointing authority makes an appointment in contravention of the provisions of section 4 or section 5, or fails to maintain records, or to furnish the annual return, referred to [in] sub-section (1) of section 12, he shall be punishable with imprisonment for a term of five years, or with fine of two thousand and five hundred rupees, or with both",
+"The word in square brackets is hidden by a layout fault in this copy."
+],
+"a12": [
+"Section 12(1)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+7,
+"Every appointing authority shall maintain such records and documents as may be prescribed by rules made in this behalf and shall furnish to the State Government in the prescribed manner an annual report on the appointments made by it, during the previous year reckoned according to the British calendar.",
+"Keep the records and send the yearly report."
+],
+"s3": [
+"Schedule I, para (iii)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+10,
+"Before making an appointment by direct recruitment, the appointing authority shall ascertain by consulting the register whether the vacancy is reserved or unreserved and if it is reserved, for whom it is so reserved. Immediately after an appointment is made the particulars thereof shall be entered in the register and signed by the appointing authority.",
+"Check the register first. Fill and sign it right after the appointment."
+],
+"s4": [
+"Schedule I, para (iv)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+10,
+"The roster is a running account from year to year and shall be maintained accordingly. If recruitment in a particular year stops at a particular point of the cycle, say at the 5th point, recruitment in the subsequent year shall begin at the next point, i.e., at the 6th point.",
+"Never restart at 1. The return to 1 after 100 is implied by “cycle”, not spelt out."
+],
+"s7": [
+"Schedule I, para (vii)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+10,
+"The roster shall be maintained separately for permanent and temporary vacancies.",
+"Two rosters, each with its own last point."
+],
+"s8": [
+"Schedule I, para (viii)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+10,
+"A vacancy due to whatever cause, except termination of service during probation, shall be treated as a fresh vacancy.",
+"Resignation, retirement or death gives a fresh vacancy, which takes the next point."
+],
+"s2i": [
+"Schedule II, para (i)",
+"West Bengal Act XXVII of 1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+11,
+"A roster of fifty vacancies will be necessary to give effect to the reservation for the members of the Scheduled Castes and the Scheduled Tribes in vacancies to be filled up.",
+"Promotion uses this separate 50-point roster."
+],
+"r3": [
+"Rule 3",
+"1976 Rules, No. 374-TW/EC dated 16.08.1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+13,
+"Every appointing authority shall maintain the register as referred to in paragraph (ii) of the Schedule to the Act in the form indicated in Appendix I separately in respect of cases of direct recruitment and promotion.",
+"One register for direct recruitment and another for promotion."
+],
+"r4": [
+"Rule 4(a)",
+"1976 Rules, No. 374-TW/EC dated 16.08.1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+14,
+"As soon after the first of January of every year as possible and latest by the first day of March, each appointing authority shall send to the respective administrative department or head of office concerned",
+"Annual statements in Appendix II, IIIA and IIIB, by 1 March."
+],
+"ap1": [
+"Appendix I",
+"1976 Rules, No. 374-TW/EC dated 16.08.1976",
+"https://www.sabangcollege.ac.in/GovtOrders/05958Acts%20and%20Rules%20of%20reservation.pdf",
+18,
+"(1) Date of occurrence of the vacancy\n(2) Point of roster\n(3) Whether reserved for Scheduled Castes or Scheduled Tribes.\n(4) Name of the candidate appointed indicating Scheduled Caste or Scheduled Tribe status\n(5) Date of appointment\n(6) If the candidate of the right community is not appointed to the reserved vacancy, reasons for not doing so\n(7) Remarks\n(8) Signature of the appointing authority.",
+"The official form. It has no column for horizontal reservation, so column 3A here is an addition."
+],
+"ex4": [
+"Rule 4(1)",
+"Ex-Servicemen Rules 1982, No. 6249-F dated 15.06.1982",
+"https://wbllroa.in/wp-content/uploads/2021/01/Chapter_III_18.3.15.pdf",
+5,
+"Five percent of the vacancies in each of the categories of Group ‘C’ posts and of such posts in each Group ‘C’ service and ten percent of the vacancies in each of the categories of Group ‘D’ posts and of such posts in each Group ‘D’ service [...] shall be reserved for being filled by Ex-Servicemen",
+"The provisos let the percentage rise or fall with total reservation. The rule gives no fallback when no ex-serviceman is found."
+],
+"pw1": [
+"Section 34(1), second proviso",
+"Rights of Persons with Disabilities Act 2016",
+"https://lawx.in/acts/section/129/1147/9853",
+0,
+"the appropriate Government, in consultation with the Chief Commissioner or the State Commissioner, as the case may be, may, having regard to the type of work carried out in any Government establishment, by notification and subject to such conditions, if any, as may be specified in such notifications exempt any Government establishment from the provisions of this section.",
+"Only a government notification can exempt. An office cannot decide it."
+],
+"pw2": [
+"Section 34(2)",
+"Rights of Persons with Disabilities Act 2016",
+"https://lawx.in/acts/section/129/1147/9853",
+0,
+"Where in any recruitment year any vacancy cannot be filled up due to non-availability of a suitable person with benchmark disability or for any other sufficient reasons, such vacancy shall be carried forward in the succeeding recruitment year and if in the succeeding recruitment year also suitable person with benchmark disability is not available, it may first be filled by interchange among the five categories and only when there is no person with disability available for the post in that year, the employer shall fill up the vacancy by appointment of a person, other than a person with disability",
+"Next year first, then another disability type, then a person without disability."
+],
+"pgi": [
+"PGIMER v. Faculty Association",
+"Supreme Court, 17.04.1998, (1998) 4 SCC 1",
+"https://future.indiankanoon.org/doc/200489",
+0,
+"",
+"Summary, not a quotation: a cadre with only one post cannot be reserved, directly or by rotation of the roster. Read the judgment at the source."
+]
+};
+const RG=[['Order of points',['n1','s4','s8','s7','n10']],['Main (vertical) categories',['a4','n5','a42','pgi']],['Horizontal reservation',['n6','n3','ex4','n4','n2a','pw1','n7']],['No suitable candidate',['n8a','n8b','n9','a61','a62','a62p','pw2']],['Register and reports',['r3','ap1','s3','a12','r4','a7']],['Promotion',['s2i']]];
+const rl=ids=>(ids||[]).map(k=>{const n=RULES[k];return`<button class="rl" data-r="${k}">${esc(n[0])}${n[1][0]==='W'||n[1][0]==='R'?', '+(n[1][0]==='W'?'1976 Act':'RPwD Act'):n[1][0]==='N'?', Notification':n[1][0]==='E'?', Ex-Servicemen Rules':n[1][0]==='1'?', 1976 Rules':''}</button>`}).join(' ');
+function showRule(k){const n=RULES[k];$('box').innerHTML=`<h3 id="bt">${esc(n[0])}</h3><p class="mut">${esc(n[1])}</p>${n[4]?`<blockquote>${esc(n[4])}</blockquote>`:''}<p><b>${n[4]?'In simple words: ':''}</b>${esc(n[5])}</p><p><a href="${n[2]}${n[3]?'#page='+n[3]:''}" target="_blank" rel="noopener">Open the source${n[3]?', PDF page '+n[3]:''}</a></p><button data-close="1" class="pri">Close</button>`;$('dlg').showModal()}
+const KEY='wb-roster-v1';
+const newPost=()=>({name:'',mode:'direct',nature:'permanent',group:'D',last:0,n:10,ec:true,pwbd:true,old:false,single:false,cfSC:0,cfST:0,cfFirst:'SC',cfMode:'next',back:[],st:{},reg:{},pay:'',posts:''});
+const blank=()=>({cur:0,posts:[newPost()],hd:{dept:'',office:''}});
+let S=blank(),sel=null,hist=[],dl=null,all=false,pg=0;
+const P=()=>S.posts[S.cur],pname=(p,i)=>p.name.trim()||'Post '+(i+1),clone=x=>JSON.parse(JSON.stringify(x));
+const valid=s=>s&&Array.isArray(s.posts)&&s.posts.length;
+function load(s){if(!valid(s))return false;const b=blank(),keep=p=>{const n=newPost();for(const k in n)if(p[k]!==undefined)n[k]=p[k];return n};S={cur:s.cur,posts:s.posts.map(keep),hd:{dept:s.hd?.dept||'',office:s.hd?.office||s.nt?.office||''}};S.cur=int(S.cur,0,S.posts.length-1);return true}
+let lastPush=0;
+const push=f=>{if(f||Date.now()-lastPush>900){hist.push(clone(S));if(hist.length>60)hist.shift()}lastPush=Date.now()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}self.claude?.hot?.snapshot?.(()=>S)};
+
+function tabs(){
+  $('tabs').innerHTML=S.posts.map((p,i)=>`<button role="tab" aria-selected="${i===S.cur}" data-tab="${i}">${esc(pname(p,i))}</button>`).join('')+`<button data-do="add">Add post</button><button data-do="dup">Duplicate</button><button data-do="del" ${S.posts.length<2?'disabled':''}>Remove</button><button data-do="undo" ${hist.length?'':'disabled'}>Undo</button><button data-do="reset">Start over</button>`}
+const opt=(v,o)=>o.map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${t}</option>`).join('');
+const inp=(k,l,h='',a='')=>`<label for="f-${k}">${l}${h?`<small>${h}</small>`:''}<input id="f-${k}" data-k="${k}" value="${esc(P()[k])}" ${a}></label>`;
+const chk=(k,l,h)=>`<label class="ck" for="f-${k}"><input type="checkbox" id="f-${k}" data-k="${k}" ${P()[k]?'checked':''}><span>${l}<small>${h}</small></span></label>`;
+const selc=(k,l,o)=>`<label for="f-${k}">${l}<select id="f-${k}" data-k="${k}">${opt(P()[k],o)}</select></label>`;
+function ctl(){const p=P(),open=[...document.querySelectorAll('#ctl details[open]')].map(d=>d.id);
+  $('ctl').innerHTML=inp('name','Name of post','','placeholder="As in the recruitment rules" maxlength="120"')+
+  `<div><b style="font-size:15px">Group of the post</b><div class="seg" style="margin-top:4px">${['A','B','C','D'].map(g=>`<button data-g="${g}" aria-pressed="${p.group===g}">${g}</button>`).join('')}</div></div>
+  <div class="g2">${inp('n','New vacancies','','type="number" inputmode="numeric" min="0" max="2000"')}${inp('last','Last roster point used','0 if the roster is new','type="number" inputmode="numeric" min="0" max="100"')}</div><p id="ferr" class="err" hidden></p>
+  <div class="g2">${selc('mode','How the posts are filled',[['direct','Direct recruitment'],['promotion','Promotion'],['comp','Compassionate appointment']])}${selc('nature','Nature of vacancies',[['permanent','Permanent'],['temporary','Temporary']])}</div>
+  <div><details id="d1"><summary>Unfilled vacancies from earlier recruitment</summary><p class="mut">These used up their roster points earlier. They are added in their own category and do not take new points.</p><div id="backs">${p.back.map((b,i)=>`<div class="br"><select aria-label="Backlog category" id="b-c-${i}" data-b="${i}" data-bk="c">${opt(b.c,CATS.map(c=>[c,c]))}</select><select aria-label="Backlog horizontal reservation" id="b-t-${i}" data-b="${i}" data-bk="t">${opt(b.t,TAGS.map(t=>[t,t?TS[t]:'General']))}</select><input aria-label="Backlog number" id="b-n-${i}" type="number" min="0" max="500" inputmode="numeric" data-b="${i}" data-bk="n" value="${esc(b.n)}"><button data-bx="${i}" aria-label="Remove this backlog row">&times;</button></div>`).join('')}</div><button data-do="badd">Add backlog</button></details>
+  <details id="d2"><summary>SC or ST vacancies de-reserved earlier</summary><p class="mut">Only where the State Government has issued a de-reservation order. Each one converts the next unreserved point. ${rl(['a62'])}</p><div class="g2">${inp('cfSC','SC de-reserved','','type="number" inputmode="numeric" min="0" max="500"')}${inp('cfST','ST de-reserved','','type="number" inputmode="numeric" min="0" max="500"')}${selc('cfFirst','Which came first',[['SC','SC'],['ST','ST']])}${selc('cfMode','Attach to',[['next','Next unreserved point'],['plain','Next unreserved point with no horizontal reservation']])}</div></details>
+  <details id="d3"><summary>Special situations</summary>${chk('ec','Exempted Category applies','Untick only if the Exempted Category Cell confirms it does not apply to this recruitment.')}${chk('pwbd','PwBD reservation applies','Untick only if the post is exempted by a notification under section 34 of the RPwD Act.')}${chk('old','Last point was used before 25.05.2026','The earlier roster gave some points a different category.')}${chk('single','Only one post in this cadre','A single-post cadre raises a separate legal question.')}</details></div>`;
+  open.forEach(i=>$(i)&&($(i).open=true));if(p.back.length)$('d1').open=true;if(+p.cfSC||+p.cfST)$('d2').open=true}
+
+const plural=(n,w)=>`${n} ${n===1?w:w.endsWith('y')?w.slice(0,-1)+'ies':w+'s'}`;
+const active=()=>S.posts.map((p,i)=>({p,i,r:allot(p)})).filter(x=>x.p.mode==='direct'&&x.r.total);
+// Main (vertical) categories run down the side; horizontal reservations run across the top.
+function matrix(r){const m=r.m,ts=TAGS.filter(t=>t===''||rowT(m,t));
+  return`<table><thead><tr><th>Category</th>${ts.map(t=>`<th>${TS[t]||'General'}</th>`).join('')}<th>Total</th></tr></thead><tbody>${CATS.map(c=>`<tr><td>${c}</td>${ts.map(t=>`<td>${m[t][c]||0}</td>`).join('')}<td><b>${col(m,c)}</b></td></tr>`).join('')}<tr><td><b>Total</b></td>${ts.map(t=>`<td><b>${rowT(m,t)}</b></td>`).join('')}<td><b>${r.total}</b></td></tr></tbody></table>`}
+function blocked(p){return p.mode==='promotion'?'This roster is for direct recruitment. In promotion, reservation is for SC and ST only and follows the separate 50-point roster in Schedule II of the 1976 Act.':p.mode==='comp'?'Compassionate appointments (death in harness, or retirement on permanent incapacitation) are not advertised, and names are not called from the Exempted Category Cell (para 6). Follow the compassionate appointment rules and ask the Labour Department how to show the appointment on the roster.':''}
+
+function draw(){
+  const p=P(),r=allot(p),b=blocked(p),e=[];
+  const bad=(v,lo,hi)=>v===''||!Number.isInteger(+v)||+v<lo||+v>hi;
+  if(bad(p.n,0,2000))e.push('Vacancies must be a whole number from 0 to 2000.');if(bad(p.last,0,100))e.push('Last point must be a whole number from 0 to 100.');
+  $('ferr').hidden=!e.length;$('ferr').textContent=e.join(' ');
+  $('sum').textContent=b||(r.n?`Points ${r.start} to ${r.end}${r.n>100?`, over ${Math.ceil((int(p.last,0,100)%100+r.n)/100)} cycles`:r.end<r.start||r.n===100&&r.start>1?', passing 100':''}. The next recruitment starts at point ${r.next}.`:r.bn?`${plural(r.bn,'backlog vacancy')}. No new roster points are used.`:'Enter the number of vacancies.');
+  $('bar').innerHTML=b||!r.total?'':CATS.filter(c=>col(r.m,c)).map(c=>`<div class="${c}" style="flex:${col(r.m,c)} 1 44px"><b>${col(r.m,c)}</b>${c}</div>`).join('');
+  const hit={};if(!b)r.list.forEach(x=>hit[x.p]=hit[x.p]||x);
+  $('map').innerHTML=ROSTER.map(x=>{const h=hit[x.p],t=h?h.t:tagFor(x.t,p),c=h?h.c:x.c;return`<button data-pt="${x.p}" class="${h?'on '+c:''} ${t?'tag':''} ${h&&x.p===r.start?'first':''}" aria-label="Point ${x.p}, ${CN[c]}${t?', '+TN[t]:''}${h?', used now':''}">${x.p}</button>`}).join('');
+  $('srule').innerHTML=rl(p.mode==='promotion'?['s2i','r3']:p.mode==='comp'?['n6']:['s4','n1','a4']);
+  if(!$('info').dataset.pt)$('info').textContent='Coloured points are used now; the yellow ring is the starting point; a corner mark means a horizontal reservation applies. Tap any point to read it.';else info(+$('info').dataset.pt);
+  // Break-up
+  $('matrix').innerHTML=b?'':matrix(r);
+  $('bnote').textContent=b||`${pname(p,S.cur)}: ${plural(r.n,'new vacancy')}${r.bn?` and ${plural(r.bn,'backlog vacancy')}`:''}. Main (vertical) categories run down the side and horizontal reservations run across. Horizontal reservations sit inside the main categories, so every total counts a vacancy once.`;
+  const act=active();
+  if(!b&&S.posts.length>1&&act.length>1){const m={};TAGS.forEach(t=>{m[t]={};CATS.forEach(c=>m[t][c]=act.reduce((s,x)=>s+x.r.m[t][c],0))});$('matrix').innerHTML+=`<h3 style="margin-top:22px">All ${act.length} posts together</h3>`+matrix({m,total:act.reduce((s,x)=>s+x.r.total,0)})}
+  checks(p,r,b);tiles(p,r,b);register(p,r,b);save()}
+
+function info(n){const x=ROSTER[n-1],p=P(),t=tagFor(x.t,p),h=blocked(p)?null:allot(p).list.find(y=>y.p===n);
+  const raw={E:' (E.C.)',C:' (Ex-Serviceman in Group-C Post)',D:' (Ex-Serviceman in Group-D Post)',P:' (PwBD)',S:' (Meritorious Sportsperson)','':''}[x.t];
+  $('info').dataset.pt=n;$('info').innerHTML=`<b style="color:var(--ink)">Point ${n}: ${CN[x.c]}${raw}.</b> `+(x.t&&!t?`The horizontal reservation does not apply to this post, so any ${x.c==='UR'?'candidate on merit':x.c+' candidate'} can fill it.`:t?`For this Group ${p.group} post it goes to: ${CN[x.c]}, ${TN[t]}.`:'No horizontal reservation.')+(h?.cf?` Used for ${h.c} carried forward from a de-reserved vacancy.`:'')+(h?'':' Not used in this recruitment.')+'<br>'+rl(['n1',...({E:['n6'],C:['n3','ex4'],D:['n3','ex4'],P:['n2a'],S:['n4']}[x.t]||[])])}
+
+function checks(p,r,b){const L=[],add=(t,d,m,q)=>L.push([t,d,m,q]);
+  if(b)add('This roster does not produce the break-up',b,1,p.mode==='promotion'?['s2i','r3']:['n6']);
+  else{const m=r.m;
+    if(p.old)add('Confirm the starting point',"The last point was used under an earlier roster. The Schedule treats the roster as a running account, but the notification says nothing about the change-over. Get the Labour Department's or your department's confirmation.",1,['n10', 's4']);
+    if(p.single)add('Single-post cadre','The Supreme Court held in PGIMER v. Faculty Association (1998) that a cadre with only one post cannot be reserved by rotation. Take legal opinion before advertising it as reserved.',1,['pgi']);
+    if(!p.ec)add('Exempted Category switched off','Keep the written confirmation from the Exempted Category Cell on file.',1,['n6']);
+    if(!p.pwbd)add('PwBD switched off','Needs an exemption notification under section 34 of the RPwD Act.',1,['pw1']);
+    if(r.left.SC||r.left.ST)add('Carry forward still pending',`${[r.left.SC&&r.left.SC+' SC',r.left.ST&&r.left.ST+' ST'].filter(Boolean).join(' and ')} could not be placed because there are not enough unreserved points. Carry to the next recruitment.`,1,['a62']);
+    const ct=r.list.filter(x=>x.cf&&x.t);if(ct.length)add('Carry forward falls on a point with horizontal reservation',`Point ${ct.map(x=>x.p).join(', ')} is unreserved with a horizontal reservation. The Act says the next unreserved vacancy, so the tool converts it and keeps the horizontal reservation. Confirm with the Backward Classes Welfare Department.`,1,['a62']);
+    const ec=rowT(m,'E');if(ec)add(`Call names for ${plural(ec,'E.C. vacancy')}`,`Requisition the Exempted Category Cell, Directorate of Employment (para 6). That leaves ${r.total-ec} of ${r.total} for other applicants at first.`,0,['n6']);
+    CATS.forEach(c=>{const n=col(m,c);if(n&&!m[''][c]&&c!=='UR')add(`No general ${c} vacancy`,`Every ${c} vacancy here carries a horizontal reservation, so other ${c} candidates are considered only if the fallback applies.`,0,['n8a', 'n9'])});
+    const none=CATS.filter(c=>c!=='UR'&&!col(m,c));if(r.total&&none.length)add(`No ${none.join(', ')} vacancy this time`,none.map(c=>{let k=r.next;while(ROSTER[k-1].c!==c)k=k%100+1;return`${c} next falls at point ${k}`}).join('; ')+'. Do not add one by hand; the running account corrects it.',0,['s4']);
+    if(p.pwbd){const n=rowT(m,'P');if(n)add(`Decide the disability type for ${plural(n,'PwBD vacancy')}`,'The points are generic. Use the disability-wise register and the State guideline to decide at recruitment (para 2).',0,['n2a']);else if(r.n){let k=r.next;while(ROSTER[k-1].t!=='P')k=k%100+1;add('No new PwBD vacancy this time',`The next PwBD point is ${k}.${r.bn?'':' Check that no PwBD vacancy is pending from an earlier year.'}`,0,['n2a', 'pw2'])}}
+    if(rowT(m,'S'))add('Sportsperson vacancy','Eligible sports and certificates are set out in No. 49-Emp/1M-25/98 dated 01.03.2011.',0,['n4']);
+    if(col(m,'OBC'))add('Use the current OBC list','Accept only OBC certificates valid under the current State list, which changed in May 2026. Ask the Backward Classes Welfare Department about any pending court case.',0,['n5']);
+    if(p.nature==='temporary')add('Use the temporary roster','Permanent and temporary vacancies have separate rosters. The last point entered must be from the temporary one.',0,['s7']);
+    if(!r.bn&&!+p.cfSC&&!+p.cfST)add('Backlog entered as nil','Check the register for unfilled reserved vacancies. If there are any, enter them above.',0,['a61', 'pw2']);
+    if(int(p.last,0,100)===0)add('Fresh roster assumed','Start at point 1 only if no direct recruitment to this post has used the roster before.',0,['s4']);
+    add('Consult the register, then sign it','Check the register before the appointment and enter it immediately after. Also confirm finance sanction, the recruitment rules and the recruiting body, and look for any roster amendment after 25.05.2026.',0,['s3', 'a7'])}
+  L.sort((a,b)=>(b[2]||0)-(a[2]||0));$('checks').innerHTML=L.map(([t,d,m,q])=>`<li class="${m?'must':''}"><b>${esc(t)}</b>${esc(d)} ${rl(q)}</li>`).join('')}
+
+function tiles(p,r,b){const L=b?[]:r.list;
+  if(!L.some(x=>x.key===sel))sel=L.find(x=>x.t)?.key||L[0]?.key||null;
+  $('tiles').innerHTML=L.slice(0,all?2000:60).map(x=>`<button data-t="${x.key}" class="${x.c} ${x.key===sel?'sel':''} m${p.st[x.key]||0}"><b>${x.p}</b>${x.c}${x.t?' '+TS[x.t]:''}${x.cf?'<br>carried fwd':''}${p.st[x.key]?'<br>not found':''}</button>`).join('')+(L.length>60&&!all?`<button data-do="all" style="background:var(--ink);color:var(--bg)">Show all ${L.length}</button>`:'');
+  const x=L.find(y=>y.key===sel),s=x?p.st[x.key]||0:0;
+  if(!x){$('act').innerHTML='No new vacancies to show.';$('log').innerHTML='';return}
+  const o=outcome(x,s);
+  $('act').innerHTML=`<h3>Point ${x.p}: ${CN[x.c]}${x.t?', '+TN[x.t]:''}</h3><div class="row" style="margin-block:10px"><button data-s="0" aria-pressed="${s===0}">Filled</button>${x.t?`<button data-s="1" aria-pressed="${s===1}">No ${TS[x.t]} candidate</button>`:''}<button data-s="2" aria-pressed="${s===2}">No ${x.c==='UR'?'':x.c+' '}candidate at all</button></div><p style="margin:0">${o?`<b>${o[0]}.</b> ${esc(o[1])}<br>${rl(o[2])}`:'Nothing more to do. Enter the appointment in the register below. '+rl(['s3'])}</p>`;
+  const G=L.filter(y=>p.st[y.key]).map(y=>[y,outcome(y,p.st[y.key])]).filter(z=>z[1]);
+  $('log').innerHTML=G.length?`<h3>Follow-up on ${plural(G.length,'vacancy')}</h3><table><thead><tr><th>Point</th><th style="text-align:left">Action</th><th style="text-align:left">Detail</th></tr></thead><tbody>${G.map(([y,o])=>`<tr><td>${y.p} ${y.c}${y.t?' '+TS[y.t]:''}</td><td><b>${o[0]}</b></td><td>${esc(o[1])}<br>${rl(o[2])}</td></tr>`).join('')}</tbody></table>`:''}
+
+// Register of Appointment: Appendix I of the 1976 Rules, plus column 3A for horizontal reservation.
+const COL=[['1','Date of occurrence of the vacancy'],['2','Point of roster'],['3','Whether reserved for Scheduled Castes or Scheduled Tribes'],['3A','Horizontal reservation (added column)'],['4','Name of the candidate appointed indicating Scheduled Caste or Scheduled Tribe status'],['5','Date of appointment'],['6','If the candidate of the right community is not appointed to the reserved vacancy, reasons for not doing so'],['7','Remarks'],['8','Signature of the appointing authority']];
+const dmy=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v.split('-').reverse().join('.'):'';
+const HR={'':'None',E:'Exempted Category (E.C.)',X:'Ex-Serviceman',P:'PwBD',S:'Meritorious Sportsperson'};
+function regRows(p,r){const out=[];
+  r.back.forEach(b=>{for(let j=0;j<b.n;j++){const key=`b-${b.c}-${b.t}-${out.filter(x=>x.c===b.c&&x.t===b.t).length}`;out.push({key,c:b.c,t:b.t,back:true,n6:'',n7:'Backlog vacancy from earlier recruitment.'})}});
+  r.list.forEach(x=>{const s=p.st[x.key]||0,o=outcome(x,s);let n6='',n7=[];
+    if(x.cf)n7.push(`Unreserved point used for ${x.c} carried forward from a de-reserved vacancy, 1976 Act, section 6(2). Order No.`);
+    if(s===1&&x.t==='E')n7.push(`No suitable E.C. candidate available. To be filled by a non-E.C. ${x.c==='UR'?'unreserved':x.c} candidate, Notification para ${x.c==='UR'?'8(b)':x.c==='EWS'?'9':'8(a)'}.`);
+    else if(s===1&&x.t==='X'&&x.c==='EWS')n7.push('No suitable ex-serviceman available. To be filled by another EWS candidate, Notification para 9.');
+    else if(s===1&&x.t==='P')n7.push('No suitable PwBD candidate available. Carried forward to the next recruitment year, RPwD Act, section 34(2).');
+    else if(s===1&&o)n7.push(`No suitable ${HR[x.t]} candidate available. Referred for instructions.`);
+    if(s===2){if(x.c==='SC'||x.c==='ST')n6=`No qualified ${CN[x.c]} candidate available. Vacancy left unfilled, 1976 Act, section 6(1).`;else if(x.c==='UR')n7.push('No suitable candidate available. To be re-advertised.');else n6=`No suitable ${x.c} candidate available. Referred for instructions.`}
+    out.push({key:x.key,p:x.p,c:x.c,t:x.t,n6,n7:n7.join(' ')})});
+  return out.map(x=>{const e=p.reg[x.key]||{};return{...x,e,pt:x.back?(e.pt||''):String(x.p),dv:e.dv||'',nm:e.nm||'',cs:e.cs||'',da:e.da||'',rs:e.rs??x.n6,rm:e.rm??x.n7}})}
+function regHead(){const p=P(),h=(k,l,v,a)=>`<label for="h-${k}">${l}<input id="h-${k}" ${a}="${k}" value="${esc(v)}"></label>`;
+  $('rh').innerHTML=h('dept','Name of the Department',S.hd.dept,'data-h')+h('office','Name of office',S.hd.office,'data-h')+h('pay','Scale of Pay',p.pay,'data-q')+h('posts','Total No. of Sanctioned Posts',p.posts,'data-q')}
+const PER=25;
+function register(p,r,b){const R=b?[]:regRows(p,r),pages=Math.ceil(R.length/PER);pg=Math.min(pg,Math.max(0,pages-1));
+  $('rnote').textContent=b?(p.mode==='promotion'?'This tool prepares the direct recruitment register only. Promotion needs its own register with the 50-point roster.':'No register is prepared for this mode here.'):'In the Appendix I format, prefilled from your entries above. Column 3A is an added column, not part of the official form. Fill in the rest as appointments are made.';
+  $('rrules').innerHTML=rl(['r3','ap1','s3','a12','a7']);
+  $('rauto').innerHTML=b?'':`<b>${esc(pname(p,S.cur))}</b>. Group of Service: ${p.group}. Direct recruitment, ${p.nature} vacancies. Percentage of reservation: (a) Scheduled Castes 22%, (b) Scheduled Tribes 6%.`;
+  $('rbtn').innerHTML=R.length?(dl?'<button data-do="pdf" class="pri">Download PDF</button><button data-do="docx" class="pri">Download Word (.docx)</button><button data-do="csv">Download for Excel (.csv)</button>':'')+'<button data-do="copy">Copy register</button><button data-do="filld">Copy first vacancy date to all rows</button>':'';
+  const f=(x,k,v,a='')=>`<input aria-label="${a}" data-rk="${esc(x.key)}" data-rf="${k}" ${k==='dv'||k==='da'?'type="date"':''} value="${esc(v)}" ${k==='nm'?'placeholder="Name" maxlength="120"':k==='pt'?'placeholder="Point" inputmode="numeric"':''}>`;
+  const ta=(x,k,v,a)=>`<textarea aria-label="${a}" data-rk="${esc(x.key)}" data-rf="${k}">${esc(v)}</textarea>`;
+  const td=(i,h)=>`<td data-l="${COL[i][1]}">${h}</td>`;
+  $('reg').innerHTML=!R.length?'':`<thead><tr>${COL.map(([n,t])=>`<th class="${n==='3A'?'nw':''}">${t}<br><span class="no">(${n})</span></th>`).join('')}</tr></thead><tbody>`+R.slice(pg*PER,pg*PER+PER).map(x=>`<tr>${td(0,f(x,'dv',x.dv,'Date of vacancy'))}${td(1,x.back?f(x,'pt',x.pt,'Roster point'):`<b>${x.p}</b>`)}${td(2,`<span class="cat ${x.c}">${CN[x.c]}</span>`)}${td(3,`<span>${HR[x.t]}</span>`)}${td(4,f(x,'nm',x.nm,'Name of candidate')+`<select aria-label="Candidate status" data-rk="${esc(x.key)}" data-rf="cs">${opt(x.cs,[['','Status'],...CATS.map(c=>[c,CN[c]])])}</select>`)}${td(5,f(x,'da',x.da,'Date of appointment'))}${td(6,ta(x,'rs',x.rs,'Reasons'))}${td(7,ta(x,'rm',x.rm,'Remarks'))}${td(8,'<span class="mut">Sign on paper</span>')}</tr>`).join('')+'</tbody>';
+  $('rpage').innerHTML=pages>1?`<button data-pg="${pg-1}" ${pg?'':'disabled'}>Previous</button><span>Rows ${pg*PER+1} to ${Math.min(R.length,pg*PER+PER)} of ${R.length}</span><button data-pg="${pg+1}" ${pg<pages-1?'':'disabled'}>Next</button>`:''}
+const say=t=>$('msg').textContent=t;
+function regData(){const p=P(),r=allot(p),i=S.cur;return{p,rows:regRows(p,r).map(x=>[dmy(x.dv),x.pt,CN[x.c],HR[x.t],[x.nm,x.cs&&`(${CN[x.cs]})`].filter(Boolean).join(' '),dmy(x.da),x.rs,x.rm,'']),
+  head:[['Name of the Department',S.hd.dept],['Name of office',S.hd.office],['Group of Service',p.group],['Name of the Post',p.name],['Scale of Pay',p.pay],['Total No. of Sanctioned Posts',p.posts],['Percentage of Reservation','(a) Scheduled Castes: 22%   (b) Scheduled Tribes: 6%'],['Nature of vacancies',p.nature==='permanent'?'Permanent':'Temporary']],
+  file:'register-'+((pname(p,i).toLowerCase().match(/[a-z0-9]+/g)||['post']).join('-').slice(0,50))}}
+const NOTE='Form: Appendix I, West Bengal SC and ST (Reservation of Vacancies in Services and Posts) Rules, 1976. Column 3A is an addition for horizontal reservation. Points as per Notification No. Labr/85-Emp/EC/1M-01/2025 dated 25.05.2026.';
+const lib=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`)?.dataset.ok)return ok();const e=document.createElement('script');e.src=u;e.onload=()=>{e.dataset.ok=1;ok()};e.onerror=()=>{e.remove();no(Error('load'))};document.head.append(e)});
+async function makePDF(d){
+  await lib('lib/jspdf.umd.min.js');await lib('lib/jspdf.plugin.autotable.min.js');
+  const doc=new self.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),W=297,M=10;
+  doc.setFont('times','bold').setFontSize(13).text('APPENDIX I',W/2,13,{align:'center'}).setFontSize(12).text('Register of Appointment',W/2,19,{align:'center'}).text('DIRECT RECRUITMENT',W/2,25,{align:'center'});
+  doc.autoTable({startY:29,margin:{left:M,right:M},theme:'plain',styles:{font:'times',fontSize:10.5,cellPadding:.8},columnStyles:{0:{cellWidth:138},1:{cellWidth:139}},body:Array.from({length:4},(_,i)=>[0,1].map(j=>{const h=d.head[i*2+j];return`${h[0]}: ${h[1]||'........................'}`}))});
+  doc.autoTable({startY:doc.lastAutoTable.finalY+3,margin:{left:M,right:M,bottom:18},theme:'grid',showHead:'everyPage',rowPageBreak:'avoid',styles:{font:'times',fontSize:9.5,cellPadding:1.5,lineColor:60,lineWidth:.2,textColor:0,overflow:'linebreak',minCellHeight:13},headStyles:{fillColor:235,textColor:0,fontStyle:'bold',fontSize:9,valign:'top',minCellHeight:6},columnStyles:{0:{cellWidth:23},1:{cellWidth:15,halign:'center'},2:{cellWidth:27},3:{cellWidth:29},4:{cellWidth:44},5:{cellWidth:23},6:{cellWidth:43},7:{cellWidth:46},8:{cellWidth:27}},head:[COL.map(c=>c[1]),COL.map(c=>`(${c[0]})`)],body:d.rows});
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i).setFont('times','normal').setFontSize(8.5).text(doc.splitTextToSize(NOTE,240),M,199).text(`Page ${i} of ${n}`,W-M,199,{align:'right'})}
+  return doc.output('blob')}
+async function makeDOCX(d){
+  await lib('lib/docx.umd.js');
+  const D=self.docx,T=(t,o={})=>new D.TextRun({text:t,font:'Times New Roman',size:19,...o}),para=(t,o={},q={})=>new D.Paragraph({children:[T(t,o)],...q}),mid={alignment:D.AlignmentType.CENTER};
+  const w=[1250,820,1500,1600,2450,1250,2400,2550,1580],none={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'},nb={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
+  const cell=(t,i,o,sh)=>new D.TableCell({width:{size:w[i],type:D.WidthType.DXA},margins:{top:50,bottom:50,left:70,right:70},...(sh?{shading:{type:D.ShadingType.CLEAR,color:'auto',fill:'EBEBEB'}}:{}),children:[para(t,o)]});
+  const row=(c,o,hd)=>new D.TableRow({cantSplit:true,tableHeader:!!hd,...(hd?{}:{height:{value:720,rule:D.HeightRule.ATLEAST}}),children:c.map((t,i)=>cell(t,i,o,hd))});
+  const head=new D.Table({width:{size:15400,type:D.WidthType.DXA},columnWidths:[7700,7700],borders:nb,rows:Array.from({length:4},(_,i)=>new D.TableRow({children:[0,1].map(j=>{const h=d.head[i*2+j];return new D.TableCell({width:{size:7700,type:D.WidthType.DXA},borders:{top:none,bottom:none,left:none,right:none},children:[new D.Paragraph({children:[T(h[0]+': ',{bold:true,size:21}),T(h[1]||'........................',{size:21})]})]})})}))});
+  const doc=new D.Document({sections:[{properties:{page:{size:{width:11906,height:16838,orientation:D.PageOrientation.LANDSCAPE},margin:{top:720,bottom:720,left:720,right:720}}},footers:{default:new D.Footer({children:[para(NOTE,{size:16}),new D.Paragraph({alignment:D.AlignmentType.RIGHT,children:[new D.TextRun({font:'Times New Roman',size:16,children:['Page ',D.PageNumber.CURRENT,' of ',D.PageNumber.TOTAL_PAGES]})]})]})},
+    children:[para('APPENDIX I',{bold:true,size:26},mid),para('Register of Appointment',{bold:true,size:24},mid),para('DIRECT RECRUITMENT',{bold:true,size:24},{...mid,spacing:{after:140}}),head,para('',{size:12}),new D.Table({width:{size:15400,type:D.WidthType.DXA},columnWidths:w,layout:D.TableLayoutType.FIXED,rows:[row(COL.map(c=>c[1]),{bold:true,size:18},1),row(COL.map(c=>`(${c[0]})`),{size:18},1),...d.rows.map(x=>row(x))]})]}]});
+  return D.Packer.toBlob(doc)}
+function regHTML(d){return`<h3>APPENDIX I<br>Register of Appointment<br>DIRECT RECRUITMENT</h3><p>${d.head.map(h=>`${h[0]}: ${esc(h[1])}`).join('<br>')}</p><table border="1" style="border-collapse:collapse"><tr>${COL.map(c=>`<th>${c[1]}</th>`).join('')}</tr><tr>${COL.map(c=>`<td>(${c[0]})</td>`).join('')}</tr>${d.rows.map(x=>`<tr>${x.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table><p>${NOTE}</p>`}
+function csv(d){const q=v=>'"'+String(v).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"';return'\ufeff'+[...d.head,[],COL.map(c=>`(${c[0]}) ${c[1]}`),...d.rows].map(x=>x.map(q).join(',')).join('\r\n')}
+let busy=false;
+async function get(kind){if(busy)return;const d=regData();
+  if(kind==='pdf'&&/[^\u0000-\u00ff\u2018-\u201d\u2013]/.test(JSON.stringify([d.rows,d.head]))){say('The PDF supports English letters only. Use Word (.docx) for Bengali or Hindi text.');return}
+  busy=true;say('Preparing the file...');
+  try{const data=kind==='pdf'?await makePDF(d):kind==='docx'?await makeDOCX(d):new Blob([csv(d)],{type:'text/csv'});await dl.save({filename:d.file+'.'+kind,data});say(`Saved ${d.file}.${kind}.`)}
+  catch(e){say(e?.message==='load'?'The file maker did not load. Check the internet connection and try again.':'The file was not saved. Try again, or use Copy register.')}
+  busy=false}
+async function copy(){const d=regData(),t=[...d.head.map(h=>h.join(': ')),'',COL.map(c=>c[1]).join('\t'),...d.rows.map(x=>x.map(v=>v.replace(/\s+/g,' ')).join('\t'))].join('\n');
+  try{if(self.ClipboardItem&&navigator.clipboard.write)await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([regHTML(d)],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]);else await navigator.clipboard.writeText(t);say('Copied. Paste it into Word or Excel.')}catch{try{await navigator.clipboard.writeText(t);say('Copied as plain text.')}catch{say('Copying was blocked by the browser.')}}}
+$('rules').innerHTML=RG.map(([h,k])=>`<div><h3>${h}</h3>${k.map(i=>`<div>${rl([i])}</div>`).join('')}</div>`).join('');
+const full=()=>{tabs();ctl();regHead();draw()};
+
+document.addEventListener('input',e=>{const d=e.target.dataset;if(!d)return;const v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  if(d.k){push();P()[d.k]=v;if(d.k==='name')tabs();draw()}else if(d.h){push();S.hd[d.h]=v;save()}else if(d.q){push();P()[d.q]=v;save()}else if(d.rk){push();(P().reg[d.rk]=P().reg[d.rk]||{})[d.rf]=v;save()}else if(d.b){push();P().back[d.b][d.bk]=v;draw()}else return;
+  const u=document.querySelector('[data-do=undo]');if(u)u.disabled=false});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.r){showRule(d.r);return}
+  if(d.close){$('dlg').close();return}
+  if(d.pg){pg=+d.pg;draw();$('s-reg').scrollIntoView();return}
+  if(d.pt){info(+d.pt);return}
+  if(d.t){sel=d.t;draw();$('act').scrollIntoView({block:'nearest'});return}
+  if(d.s!==undefined){push(1);P().st[sel]=+d.s;tabs();draw();return}
+  if(d.tab){S.cur=+d.tab;sel=null;all=false;pg=0;full();return}
+  if(d.g){push(1);P().group=d.g;full();document.querySelector(`[data-g=${d.g}]`).focus();return}
+  if(d.bx){push(1);P().back.splice(+d.bx,1);full();return}
+  switch(d.do){
+    case'add':push(1);S.posts.push(newPost());S.cur=S.posts.length-1;sel=null;full();break;
+    case'dup':push(1);S.posts.splice(S.cur+1,0,{...clone(P()),st:{},reg:{}});S.cur++;sel=null;full();break;
+    case'del':if(S.posts.length>1){push(1);S.posts.splice(S.cur,1);S.cur=Math.min(S.cur,S.posts.length-1);sel=null;full()}break;
+    case'undo':if(hist.length){S=hist.pop();lastPush=0;sel=null;full()}break;
+    case'reset':push(1);S=blank();sel=null;full();break;
+    case'badd':push(1);P().back.push({c:'SC',t:'',n:1});full();break;
+    case'all':all=true;draw();break;
+    case'copy':copy();break;
+    case'pdf':case'docx':case'csv':get(d.do);break;
+    case'filld':{const p=P(),R=regRows(p,allot(p));if(!R[0]?.dv){say('Enter the vacancy date in the first row, then press this again.');break}push(1);R.forEach(x=>{(p.reg[x.key]=p.reg[x.key]||{}).dv=R[0].dv});tabs();draw();say('Date copied to all rows.');break}}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+const start=d=>{if(!load(d)){try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}}full()};
+if(self.claude?.hot?.ready)self.claude.hot.ready(start);else start(self.claude?.hot?.data);
+// Outside Claude, save files with an ordinary browser download.
+const webSave={save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
+(async()=>{try{dl=await self.claude?.use?.('downloads')||null}catch{}dl=dl||webSave;draw()})();
+}
+</script></body></html>
